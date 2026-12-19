@@ -18,9 +18,9 @@ import { Card, JsonLd, PrimaryButton, PublicShell } from "@/components/public-si
 import { FOUNDING_AUDIT_CTA_HREF, FOUNDING_AUDIT_CTA_LABEL } from "@/lib/founding-audit";
 
 const CANONICAL_URL = "https://getinksights.co.uk/";
-const TITLE = "INKSIGHTS | Tattoo Studio Marketing Audit for UK Studios";
+const TITLE = "INKSIGHTS | Studio Opportunity Audit for UK Tattoo Studios";
 const DESCRIPTION =
-  "INKSIGHTS at getinksights.co.uk is a tattoo studio marketing audit and growth diagnostics service for established UK tattoo studios. Find the constraint holding your studio back, starting with a free Studio Growth Check. Not a tattoo design app.";
+  "The INKSIGHTS Studio Opportunity Audit finds the one problem costing your studio the most money each month. £395 founding price for the first five studios, then £595. No VAT added. Written findings in five working days, then a 60-minute findings session.";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -57,7 +57,7 @@ const deliverables = [
 const steps = [
   {
     title: "Claim a founding place",
-    text: "Tell us you want one of the five founding places at £395. We reply within one working day to confirm fit and arrange payment. Places are allocated in payment order — a place is not reserved until payment is received.",
+    text: "Pay £395 securely online to claim one of the five founding places. No VAT added, no sales call. Places are allocated in payment order — a place is not reserved until payment is received.",
   },
   {
     title: "Complete a one-page data request",
@@ -88,7 +88,7 @@ const faqs = [
   ],
   [
     "What happens after the audit?",
-    "You get a clear recommendation: a 90-day programme, a narrow sprint, monitoring, or no further work. The audit is designed to be valuable even if you never buy anything else. If you do start the programme within 14 days of the findings session, £150 of the audit fee is credited against the first month.",
+    "You get a clear recommendation: a one-problem fix, a 90-day programme, monitoring, or no further work. The audit is designed to be valuable even if you never buy anything else. If you start a fix or the programme within 14 days of the findings session, £150 of the audit fee comes off the price. The credit can be used once.",
   ],
 ] as const;
 
@@ -100,8 +100,8 @@ const terms = [
   ],
   [
     PoundSterling,
-    "£150 programme credit",
-    "Start the 90-day programme within 14 days of the findings session and £150 of the audit fee is credited against the first month.",
+    "£150 credit towards a fix or programme",
+    "Start a one-problem fix or the 90-day programme within 14 days of the findings session and £150 of the audit fee comes off the price. One credit, used once.",
   ],
   [
     FileText,
@@ -121,8 +121,8 @@ function ClaimCta({ note = true }: { note?: boolean }) {
       <PrimaryButton href={FOUNDING_AUDIT_CTA_HREF}>{FOUNDING_AUDIT_CTA_LABEL}</PrimaryButton>
       {note ? (
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          First five studios only, then £595. No VAT added. No sales call. We reply within one
-          working day.
+          First five studios only, then £595. No VAT added. No sales call. Secure payment
+          reserves your place.
         </p>
       ) : null}
     </div>

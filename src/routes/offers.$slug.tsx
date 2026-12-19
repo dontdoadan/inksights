@@ -24,7 +24,7 @@ const OFFER_SEO: Record<string, { title: string; description: string }> = {
   "studio-intelligence-audit": {
     title: "Tattoo Studio Business Audit UK | INKSIGHTS",
     description:
-      "A £395 one-off audit for UK tattoo studios: visibility, competitors, booking journey, prioritised recommendations, a 90-day plan and findings session.",
+      "The INKSIGHTS Studio Opportunity Audit: £395 founding price for the first five UK tattoo studios, then £595, no VAT added. Written findings in five working days and a 60-minute findings session.",
   },
   "72-hour-visibility-fix": {
     title: "Tattoo Studio SEO & Google Visibility Fix | INKSIGHTS",
@@ -231,7 +231,7 @@ function OfferPage() {
               ))}
             </div>
             <div className="mt-6 rounded-2xl border border-mint/25 bg-mint/5 p-5 text-sm leading-relaxed text-muted-foreground">
-              <strong className="text-ice">Delivery commitment:</strong> we email the intake request within one working day of payment. Your PDF report follows within five working days of complete intake; we offer a 45–60 minute remote findings session within five further working days. Implementation and monitoring are separate purchases.
+              <strong className="text-ice">Delivery commitment:</strong> we email the intake request within one working day of payment. Your PDF report follows within five working days of complete intake; we hold a 60-minute remote findings session within ten further working days. Implementation and monitoring are separate purchases.
             </div>
           </div>
         </section>
@@ -366,7 +366,7 @@ function CheckoutButton({
       className="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-6 py-3 text-sm font-bold text-ink-deep transition hover:bg-mint-soft disabled:opacity-60"
     >
       {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-      {offer.slug === "studio-intelligence-audit" ? "Buy the audit — £395 one-off" : "Continue to secure checkout"}
+      {offer.slug === "studio-intelligence-audit" ? "Claim a founding place — £395" : "Continue to secure checkout"}
     </button>
   );
 }

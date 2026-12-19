@@ -11,7 +11,7 @@ export const Route = createFileRoute("/offers/")({
   head: () => ({
     meta: [
       { title: "Tattoo Studio Growth Services | INKSIGHTS" },
-      { name: "description", content: "Compare the free Growth Check, £249 Visibility Fix, £395 Studio Intelligence Audit, scoped implementation and £99/month Visibility Watch for UK studios." },
+      { name: "description", content: "Compare the free Growth Check, £249 Visibility Fix, £395 Studio Opportunity Audit (founding places), scoped implementation and £99/month Visibility Watch for UK studios." },
       { property: "og:title", content: "Tattoo Studio Growth Services | INKSIGHTS" },
       { property: "og:description", content: "Start with diagnosis, then use the smallest practical intervention for the studio's actual constraint." },
       { property: "og:url", content: CANONICAL_URL },
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/offers/")({
 
 const serviceStages = [
   { number: "01", label: "Focused visibility help", title: "Fix a clear public-facing problem.", description: "After the free check, a visible profile or booking-route issue may justify a focused correction. The three-working-day fix and monthly watch are separate services.", slugs: ["72-hour-visibility-fix"] },
-  { number: "02", label: "Investigate", title: "Understand what deserves attention first.", description: "The £395 Studio Intelligence Audit is the defined paid diagnosis. It provides a structured review, recommendations and a 90-day action plan; implementation is separate.", slugs: ["studio-intelligence-audit"] },
+  { number: "02", label: "Investigate", title: "Understand what deserves attention first.", description: "The Studio Opportunity Audit is the defined paid diagnosis — £395 for the first five studios, then £595. It provides a structured review, recommendations and a 90-day action plan; implementation is separate.", slugs: ["studio-intelligence-audit"] },
   { number: "03", label: "Implement and review", title: "Put one evidenced priority into practice.", description: "A Primary Constraint Programme is scoped after diagnosis. Booking and retention work is one possible intervention; the application-only pilot has its own published terms.", slugs: ["primary-constraint-programme", "booking-retention-engine", "founding-studio-pilot"] },
   { number: "04", label: "Monitor", title: "Keep watching what matters to the next decision.", description: "Visibility Watch covers agreed public signals. Broader ongoing monitoring is considered separately when useful, with scope and terms confirmed first.", slugs: ["visibility-watch"] },
   { number: "05", label: "Wider questions", title: "Need a review beyond the standard audit?", description: "If your locations, information or commercial questions fall outside the £395 audit, discuss a wider scope before committing.", slugs: ["revenue-audit"] },
