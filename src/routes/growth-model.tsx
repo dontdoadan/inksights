@@ -135,7 +135,7 @@ function GrowthModel() {
         }
       >
         <PrimaryButton href="/studio-growth-check">Run the free Studio Growth Check</PrimaryButton>
-        <SecondaryButton href="/offers/founding-studio-pilot">Review the implementation package</SecondaryButton>
+        <SecondaryButton href="/offers/studio-intelligence-audit">See the £395 founding audit</SecondaryButton>
       </PageHero>
 
       <section className="border-b border-border bg-ink">
@@ -290,7 +290,7 @@ function GrowthModel() {
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
             <PrimaryButton href="/studio-growth-check">Start with the free Studio Growth Check</PrimaryButton>
-            <SecondaryButton href="/offers/studio-intelligence-audit">Explore the £395 Studio Intelligence Audit</SecondaryButton>
+            <SecondaryButton href="/offers/studio-intelligence-audit">Explore the £395 Studio Opportunity Audit</SecondaryButton>
           </div>
           <p className="mt-6 text-xs text-muted-foreground">Commercial policy version {POLICY_VERSION}. Calculators provide educational illustrations only.</p>
         </div>

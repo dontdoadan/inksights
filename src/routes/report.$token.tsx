@@ -8,7 +8,7 @@ export const Route = createFileRoute("/report/$token")({
   component: PublishedReportPage,
   head: () => ({
     meta: [
-      { title: "Studio Intelligence Audit — INKSIGHTS" },
+      { title: "Studio Opportunity Audit — INKSIGHTS" },
       { name: "robots", content: "noindex,nofollow,noarchive" },
     ],
   }),

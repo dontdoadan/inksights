@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { CtaSection, JsonLd, PageHero, PrimaryButton, PublicShell, SectionHeading } from "@/components/public-site";
 import { StudioJourney, StudioFaqs, IndustryEnquiry } from "@/components/studio-journey";
-import { publicOffers } from "@/lib/offer-data";
+import { publishedOffers } from "@/lib/offer-data";
 
 const CANONICAL_URL = "https://getinksights.co.uk/offers";
 
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/offers/")({
   head: () => ({
     meta: [
       { title: "Tattoo Studio Growth Services | INKSIGHTS" },
-      { name: "description", content: "Compare the free Growth Check, £249 Visibility Fix, £395 Studio Opportunity Audit (founding places), scoped implementation and £99/month Visibility Watch for UK studios." },
+      { name: "description", content: "The INKSIGHTS Studio Opportunity Audit: £395 founding price for the first five UK tattoo studios, then £595, no VAT added. Start with the free Studio Growth Check." },
       { property: "og:title", content: "Tattoo Studio Growth Services | INKSIGHTS" },
       { property: "og:description", content: "Start with diagnosis, then use the smallest practical intervention for the studio's actual constraint." },
       { property: "og:url", content: CANONICAL_URL },
@@ -21,15 +21,11 @@ export const Route = createFileRoute("/offers/")({
 });
 
 const serviceStages = [
-  { number: "01", label: "Focused visibility help", title: "Fix a clear public-facing problem.", description: "After the free check, a visible profile or booking-route issue may justify a focused correction. The three-working-day fix and monthly watch are separate services.", slugs: ["72-hour-visibility-fix"] },
-  { number: "02", label: "Investigate", title: "Understand what deserves attention first.", description: "The Studio Opportunity Audit is the defined paid diagnosis — £395 for the first five studios, then £595. It provides a structured review, recommendations and a 90-day action plan; implementation is separate.", slugs: ["studio-intelligence-audit"] },
-  { number: "03", label: "Implement and review", title: "Put one evidenced priority into practice.", description: "A Primary Constraint Programme is scoped after diagnosis. Booking and retention work is one possible intervention; the application-only pilot has its own published terms.", slugs: ["primary-constraint-programme", "booking-retention-engine", "founding-studio-pilot"] },
-  { number: "04", label: "Monitor", title: "Keep watching what matters to the next decision.", description: "Visibility Watch covers agreed public signals. Broader ongoing monitoring is considered separately when useful, with scope and terms confirmed first.", slugs: ["visibility-watch"] },
-  { number: "05", label: "Wider questions", title: "Need a review beyond the standard audit?", description: "If your locations, information or commercial questions fall outside the £395 audit, discuss a wider scope before committing.", slugs: ["revenue-audit"] },
+  { number: "01", label: "Investigate", title: "Understand what deserves attention first.", description: "The Studio Opportunity Audit is the defined paid diagnosis — £395 for the first five studios, then £595, no VAT added. Written findings within five working days of complete data, a prioritised 90-day plan and a 60-minute findings session. Implementation is separate and only proposed if the evidence justifies it.", slugs: ["studio-intelligence-audit"] },
 ] as const;
 
 function OfferCard({ slug }: { slug: string }) {
-  const offer = publicOffers.find((item) => item.slug === slug);
+  const offer = publishedOffers.find((item) => item.slug === slug);
   if (!offer) return null;
 
   return (
@@ -60,13 +56,13 @@ function OffersPage() {
         "@type": "CollectionPage",
         name: "INKSIGHTS tattoo studio growth services",
         url: CANONICAL_URL,
-        hasPart: publicOffers.map((offer) => ({ "@type": "Service", name: offer.name, url: `${CANONICAL_URL}/${offer.slug}` })),
+        hasPart: publishedOffers.map((offer) => ({ "@type": "Service", name: offer.name, url: `${CANONICAL_URL}/${offer.slug}` })),
       }} />
 
       <PageHero
-        eyebrow="Services by stage"
-        title={<>Choose the help your studio needs next.</>}
-        description={<>INKSIGHTS separates diagnosis, correction, implementation and monitoring so a studio does not buy a larger service than the current constraint requires.</>}
+        eyebrow="Current services"
+        title={<>Start with the diagnosis.</>}
+        description={<>INKSIGHTS is currently taking five founding studios for the Studio Opportunity Audit at £395 (then £595, no VAT added). Find the one constraint costing your studio the most before spending on fixes, marketing or software.</>}
       >
         <PrimaryButton href="/studio-growth-check">Start the free Studio Growth Check</PrimaryButton>
       </PageHero>
@@ -74,7 +70,7 @@ function OffersPage() {
       <StudioJourney />
       <section className="border-b border-border bg-ink-deep">
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
-          <div className="grid gap-4 md:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-2">
             {serviceStages.map((stage) => (
               <div key={stage.number} className="rounded-2xl border border-border bg-ink p-5">
                 <div className="font-mono text-xs text-mint">{stage.number}</div>

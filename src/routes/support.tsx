@@ -4,7 +4,6 @@ import {
   BadgePoundSterling,
   CreditCard,
   LifeBuoy,
-  LockKeyhole,
   Mail,
   ShieldCheck,
   Wrench,
@@ -25,22 +24,22 @@ const faq = [
   {
     question: "How do I contact INKSIGHTS support?",
     answer:
-      "Use the secure contact form at getinksights.co.uk/contact, or email contact@getinksights.co.uk. Include your studio name, the service involved and enough detail for INKSIGHTS to identify the issue. Do not send passwords, full card details, private API keys or verification codes.",
+      "Use the secure contact form at getinksights.co.uk/contact, or email support@getinksights.co.uk. Include your studio name, the service involved and enough detail for INKSIGHTS to identify the issue. Do not send passwords, full card details, private API keys or verification codes.",
   },
   {
-    question: "When does the 72-Hour Studio Visibility Fix delivery period begin?",
+    question: "When will I receive my Studio Opportunity Audit findings?",
     answer:
-      "The three-working-day delivery period begins only after payment, complete intake, required access and a named approver are in place. Missing access, approvals or information can pause or move the delivery window.",
+      "Written findings are delivered within five working days of INKSIGHTS receiving your complete data, followed by a 60-minute findings session scheduled within the next 10 working days. The delivery clock starts only when the data is complete enough to analyse.",
   },
   {
-    question: "How do I cancel Visibility Watch?",
+    question: "What is the audit refund rule?",
     answer:
-      "Visibility Watch is £99 per month billed monthly in advance until cancelled. Cancellation must be completed before the next renewal to avoid the next charge. Service continues until the end of the paid billing period.",
+      "A full refund applies if you cancel before submitting your data and before analysis begins, or if INKSIGHTS cannot deliver. Once analysis begins, the fee is non-refundable because the slot and work are committed.",
   },
   {
     question: "Can I request a refund?",
     answer:
-      "If INKSIGHTS cannot accept or commence a fixed-scope engagement, payment should be returned. Once client-specific work has begun, any refund is limited to undelivered work unless the written scope states otherwise or a legal right applies. Monthly subscriptions do not promise a partial-period refund except where a legal right applies or INKSIGHTS agrees otherwise in writing.",
+      "For the Studio Opportunity Audit: full refund before data submission and before analysis begins, or if INKSIGHTS cannot deliver; non-refundable once analysis begins. For other fixed-scope work, if INKSIGHTS cannot accept or commence the engagement, payment should be returned.",
   },
   {
     question: "Where do I send a privacy or data-rights request?",
@@ -158,45 +157,24 @@ function SupportPage() {
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             <Card className="bg-ink-deep">
               <BadgePoundSterling className="h-7 w-7 text-mint" />
-              <h2 className="mt-5 font-display text-2xl font-black text-ice">72-Hour Studio Visibility Fix</h2>
-              <p className="mt-2 font-bold text-mint">£249 one-off</p>
+              <h2 className="mt-5 font-display text-2xl font-black text-ice">Studio Opportunity Audit</h2>
+              <p className="mt-2 font-bold text-mint">£395 founding place — first five studios, then £595. No VAT added.</p>
               <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
-                <li>Payment is due before work begins.</li>
-                <li>The three-working-day delivery period begins only after payment, complete intake, required access and a named approver are in place.</li>
-                <li>Delays in access, information or approvals can pause delivery or change the delivery date.</li>
+                <li>Payment is in full upfront; founding places are allocated in payment order.</li>
+                <li>Written findings within five working days of complete data, then a 60-minute findings session within the next 10 working days.</li>
+                <li>Full refund before data submission and before analysis begins, or if INKSIGHTS cannot deliver; non-refundable once analysis begins.</li>
+                <li>£150 credit towards a one-problem fix or the first programme month if it starts within 14 days of the findings session.</li>
               </ul>
-              <a href="/offers/72-hour-visibility-fix" className="mt-5 inline-block text-sm font-bold text-mint">View the offer</a>
-            </Card>
-
-            <Card className="bg-ink-deep">
-              <CreditCard className="h-7 w-7 text-mint" />
-              <h2 className="mt-5 font-display text-2xl font-black text-ice">Tattoo Studio Visibility Watch</h2>
-              <p className="mt-2 font-bold text-mint">£99/month</p>
-              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
-                <li>Billed monthly in advance until cancelled.</li>
-                <li>Cancellation must be completed before the next renewal to avoid the next charge.</li>
-                <li>Service continues until the end of the paid billing period.</li>
-              </ul>
-              <a href="/offers/visibility-watch" className="mt-5 inline-block text-sm font-bold text-mint">View the offer</a>
+              <a href="/offers/studio-intelligence-audit" className="mt-5 inline-block text-sm font-bold text-mint">View the audit</a>
             </Card>
 
             <Card className="bg-ink-deep">
               <LifeBuoy className="h-7 w-7 text-mint" />
-              <h2 className="mt-5 font-display text-2xl font-black text-ice">Founding Studio Pilot</h2>
-              <p className="mt-2 font-bold text-mint">£1,500 installation + £750/month for a minimum three-month management term</p>
+              <h2 className="mt-5 font-display text-2xl font-black text-ice">Anything else</h2>
               <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                The standard minimum package totals £3,750. The signed service order governs the client-specific scope, access requirements, delivery, early termination and any remaining commitment.
+                Further work after an audit is scoped and priced in writing before it begins. Questions about an existing engagement: email support@getinksights.co.uk or use the contact form.
               </p>
-              <a href="/offers/founding-studio-pilot" className="mt-5 inline-block text-sm font-bold text-mint">View the pilot</a>
-            </Card>
-
-            <Card className="bg-ink-deep">
-              <LockKeyhole className="h-7 w-7 text-mint" />
-              <h2 className="mt-5 font-display text-2xl font-black text-ice">Revenue Audit & Booking / Retention work</h2>
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                These are scoped services rather than fixed public checkouts. The agreed written quote or scope controls the price, payment schedule, dependencies and delivery conditions for that engagement.
-              </p>
-              <a href="/offers" className="mt-5 inline-block text-sm font-bold text-mint">See current solutions</a>
+              <a href="/contact" className="mt-5 inline-block text-sm font-bold text-mint">Contact INKSIGHTS</a>
             </Card>
           </div>
         </div>
@@ -208,10 +186,10 @@ function SupportPage() {
             <SectionHeading eyebrow="Cancellations and refunds" title="What the current policy says." />
             <div className="mt-7 space-y-4 text-sm leading-relaxed text-muted-foreground">
               <p>
-                If INKSIGHTS cannot accept or commence a fixed-scope engagement, payment should be returned. Once client-specific work has begun, any refund is limited to undelivered work unless the written scope states otherwise or a legal right applies.
+                For the Studio Opportunity Audit, a full refund applies if you cancel before submitting your data and before analysis begins, or if INKSIGHTS cannot deliver. Once analysis begins, the fee is non-refundable.
               </p>
               <p>
-                Monthly subscriptions do not promise a partial-period refund except where a legal right applies or INKSIGHTS agrees otherwise in writing. Minimum-term implementation or management packages follow the signed service order for early termination, completed work and any remaining commitment.
+                For other fixed-scope work, if INKSIGHTS cannot accept or commence the engagement, payment should be returned. Once client-specific work has begun, any refund is limited to undelivered work unless the written scope states otherwise or a legal right applies.
               </p>
               <p>
                 Nothing in the service terms limits a right that cannot lawfully be excluded.

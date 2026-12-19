@@ -3,38 +3,24 @@ import { PrimaryButton, SectionHeading } from "@/components/public-site";
 const journey = [
   {
     title: "Start with the free Studio Growth Check",
-    detail: "Use your monthly figures to estimate where there may be room to improve. Built for UK studios with 3+ artists; the result is a starting point for investigation.",
+    detail: "Use your monthly figures to estimate where there may be room to improve. Built for established UK studios — strongest fit with 5–9 resident artists. The result is a starting point for investigation.",
     href: "/studio-growth-check",
     cta: "Get my free Growth Check",
     price: "Free",
   },
   {
-    title: "72-hour Visibility Watch & Fix",
-    detail: "If the problem is public visibility or an unclear booking route, explore the existing 72-Hour Visibility Fix: a focused review, agreed corrections and follow-up. Delivery is three working days after payment, complete intake and required access. Recurring Visibility Watch is separate.",
-    href: "/offers/72-hour-visibility-fix",
-    cta: "Check the visibility-fix scope",
-    price: "Visibility Fix: £249 one-off",
-  },
-  {
-    title: "Studio Intelligence Audit",
-    detail: "Buy directly for £395. For one studio location, receive an evidence-led PDF report on visibility, competitors and the booking journey, top three priorities and a 90-day plan within five working days of complete intake, plus a findings session.",
+    title: "Studio Opportunity Audit",
+    detail: "Claim a founding place for £395 (first five studios, then £595; no VAT added). For one studio location: written findings within five working days of complete data, your main constraint quantified, a prioritised 90-day plan and a 60-minute findings session. No sales call.",
     href: "/offers/studio-intelligence-audit",
-    cta: "Explore the £395 audit",
-    price: "£395 one-off",
+    cta: "Explore the £395 founding audit",
+    price: "£395 founding place",
   },
   {
-    title: "Primary Constraint Programme",
-    detail: "Put one evidenced priority into practice. Agree the work, price, responsibilities and measures before implementation, then review what changed against the starting point.",
-    href: "/offers/primary-constraint-programme",
-    cta: "See how implementation works",
-    price: "Separately scoped proposal",
-  },
-  {
-    title: "Ongoing monitoring",
-    detail: "Monitor only what can inform a useful decision. Visibility Watch covers agreed public visibility signals; broader INKSIGHTS Watch is considered separately where ongoing measurement is justified.",
-    href: "/offers/visibility-watch",
-    cta: "Review Visibility Watch",
-    price: "Visibility Watch: £99/month",
+    title: "Then decide what happens next",
+    detail: "The audit ends with an honest recommendation: fix it yourselves, take separately scoped help, or do nothing yet. If further work starts within 14 days of the findings session, £150 of the audit fee comes off the price.",
+    href: "/contact?topic=studio-intelligence-audit",
+    cta: "Ask about next steps",
+    price: "Scoped after diagnosis",
   },
 ] as const;
 
@@ -45,7 +31,7 @@ export function StudioJourney() {
         <SectionHeading
           eyebrow="Your next step"
           title="Start small. Go deeper when the evidence calls for it."
-          description="This is a route through the available help, not a compulsory package. You can stop after the free check, choose a focused fix or move directly to a structured audit when that fits the question."
+          description="This is a route, not a compulsory package. You can stop after the free check, or move directly to the founding audit when that fits the question."
         />
         <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {journey.map((step, index) => (
@@ -69,12 +55,11 @@ export function StudioFaqs() {
         <SectionHeading eyebrow="Before you start" title="Clear answers before you commit." />
         <div className="mt-8 space-y-3">
           {[
-            ["Who is INKSIGHTS for?", "Our core service is built for established UK tattoo studios with three or more artists and an owner who can act on the findings. Smaller studios can enquire about fit. Suppliers, brands, software providers, educators and event organisers should use the separate industry enquiry route."],
-            ["What is the difference between the free check and the £395 audit?", "The Studio Growth Check calculates a first-pass estimate from the figures you provide. The paid Studio Intelligence Audit reviews the available studio, market and customer-journey evidence and provides prioritised recommendations, a 90-day action plan and a findings session. Neither is a financial audit."],
-            ["Do I have to buy every stage?", "No. The next step depends on the question and the evidence. A focused visibility problem may suit the 72-Hour Visibility Fix; a wider problem may need the audit. Implementation and monitoring are separate decisions."],
-            ["Does 72-hour Watch & Fix include monthly monitoring?", "No. This stage points to the published £249 one-off 72-Hour Visibility Fix and its follow-up review. Its delivery period is three working days after payment, complete intake and required access. The £99/month Visibility Watch is a separate service."],
+            ["Who is INKSIGHTS for?", "Our core service is built for established UK tattoo studios — strongest fit with 5–9 resident artists — and an owner who can act on the findings. Smaller studios can enquire about fit. Suppliers, brands, software providers, educators and event organisers should use the separate industry enquiry route."],
+            ["What is the difference between the free check and the £395 audit?", "The Studio Growth Check calculates a first-pass estimate from the figures you provide. The paid Studio Opportunity Audit reviews the available studio, market and customer-journey evidence and provides prioritised recommendations, a 90-day action plan and a findings session. Neither is a financial audit."],
+            ["Do I have to buy anything after the audit?", "No. The audit is valuable on its own. Any implementation or monitoring is a separate decision, scoped and priced in writing only if the evidence justifies it."],
             ["What if I do not have reliable studio numbers?", "Do not enter zero for information you do not know. Use the contact form to explain what you can access. Any paid analysis must distinguish observations, estimates and missing information; better measurement may be the first recommendation."],
-            ["Is implementation included in the £395 audit?", "No. The audit provides the diagnosis and action plan. A Primary Constraint Programme is proposed separately when there is a justified priority, with written scope, pricing and measures agreed before work starts."],
+            ["Is implementation included in the £395 audit?", "No. The audit provides the diagnosis and action plan. Further help is proposed separately only when there is a justified priority, with written scope, pricing and measures agreed before work starts. Starting within 14 days of the findings session takes £150 off the price."],
             ["Can you guarantee more bookings or revenue?", "No. Outcomes depend on demand, the studio, implementation and other factors. We agree what can be measured and report the result with its limitations. Illustrative scores and estimates are not proof of client performance."],
             ["Can I see client results?", "The proof library currently presents labelled demonstrations and our evidence standard. We will only present a studio outcome as a case study when there is permission, a starting baseline, a measurement period and enough evidence to support the claim."],
           ].map(([question, answer]) => (

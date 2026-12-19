@@ -53,7 +53,7 @@ function ContactPage() {
 
     if (functionError || !data?.ok) {
       setStatus("error");
-      setError(functionError?.message || data?.error || "The message could not be recorded. Email contact@getinksights.co.uk instead.");
+      setError(functionError?.message || data?.error || "The message could not be recorded. Email support@getinksights.co.uk instead.");
       trackWebsiteEvent("form_error", { form: "contact", reason: "submission_failed" });
       return;
     }
@@ -66,7 +66,7 @@ function ContactPage() {
       <PageHero
         eyebrow="Contact INKSIGHTS"
         title={<>Tell us what you want to improve.</>}
-        description={<>Ask about a service, an existing engagement or a tattoo-industry partnership. Studio owners with 3+ artists can start with the free Studio Growth Check. Smaller studios and other tattoo businesses can use this form to discuss fit.</>}
+        description={<>Ask about a service, an existing engagement or a tattoo-industry partnership. Established studio owners — strongest fit with 5–9 resident artists — can start with the free Studio Growth Check. Smaller studios and other tattoo businesses can use this form to discuss fit.</>}
       />
 
       <section>
@@ -84,10 +84,9 @@ function ContactPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Use the address that best matches your question. The secure form is also available for every enquiry.</p>
               <div className="mt-5 space-y-4 text-sm">
                 {[
-                  ["General enquiries and support", "contact@getinksights.co.uk"],
-                  ["Sales, services and proposals", "commercial@getinksights.co.uk"],
-                  ["Research, reports and intelligence", "intelligence@getinksights.co.uk"],
+                  ["General enquiries and support", "support@getinksights.co.uk"],
                   ["Founder enquiries", "daniel@getinksights.co.uk"],
+                  ["Team enquiries", "team@getinksights.co.uk"],
                 ].map(([label, email]) => (
                   <div key={email} className="min-w-0">
                     <p className="text-xs font-semibold text-muted-foreground">{label}</p>
@@ -151,11 +150,8 @@ function ContactPage() {
                       <option value="">Select a topic</option>
                       <option value="existing-client-support">Existing client support</option>
                       <option value="billing-cancellation">Billing, subscription or cancellation</option>
-                      <option value="72-hour-visibility-fix">72-Hour Visibility Fix</option>
-                      <option value="primary-constraint-programme">Primary Constraint Programme</option>
-                      <option value="visibility-watch">Ongoing visibility monitoring</option>
+                      <option value="studio-intelligence-audit">£395 Studio Opportunity Audit (founding places)</option>
                       <option value="growth-check">Studio Growth Check or recommendation</option>
-                      <option value="studio-intelligence-audit">£395 Studio Intelligence Audit</option>
                       <option value="partnership">Tattoo-industry business, partnership or research</option>
                       <option value="website-support">Website or technical issue</option>
                       <option value="privacy-data-request">Privacy or data request</option>

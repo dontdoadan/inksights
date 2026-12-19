@@ -407,6 +407,21 @@ export const publicOffers: PublicOffer[] = [
   },
 ];
 
+/**
+ * Only the founding Studio Opportunity Audit is currently published.
+ * Legacy offers (£99 Visibility Watch, £249 Visibility Fix, Primary
+ * Constraint Programme, Founding Studio Pilot, Revenue Audit and
+ * Booking & Retention Engine) stay in publicOffers above so nothing is
+ * lost, but they are hidden from the offers index, their pages return
+ * not-found, and checkout creation refuses them. To republish one,
+ * add its slug here — after its pricing and terms are re-approved.
+ */
+export const PUBLISHED_OFFER_SLUGS = ["studio-intelligence-audit"] as const;
+
+export const publishedOffers = publicOffers.filter((offer) =>
+  (PUBLISHED_OFFER_SLUGS as readonly string[]).includes(offer.slug),
+);
+
 export function getPublicOffer(slug: string) {
-  return publicOffers.find((offer) => offer.slug === slug);
+  return publishedOffers.find((offer) => offer.slug === slug);
 }

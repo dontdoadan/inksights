@@ -10,8 +10,8 @@ const constraints = [
     title: "Not enough qualified enquiries",
     summary: "Your portfolio may be strong, but the studio is difficult to discover or weakly positioned when people search locally.",
     symptoms: ["Weak Google visibility", "Inconsistent local signals", "Poor search-to-profile conversion", "Traffic that does not match your preferred work"],
-    route: "/offers/72-hour-visibility-fix",
-    cta: "Fix the visibility path",
+    route: "/offers/studio-intelligence-audit",
+    cta: "Audit the visibility path",
   },
   {
     icon: Target,
@@ -34,8 +34,8 @@ const constraints = [
     title: "Clients are not returning",
     summary: "The relationship effectively ends at checkout instead of becoming repeat projects, referrals or future bookings.",
     symptoms: ["Low repeat-booking rate", "Dormant client lists", "No reactivation process", "Inconsistent review or referral requests"],
-    route: "/offers/booking-retention-engine",
-    cta: "Build the return path",
+    route: "/offers/studio-intelligence-audit",
+    cta: "Audit the return path",
   },
   {
     icon: ChartNoAxesCombined,
@@ -179,7 +179,7 @@ function SolutionsPage() {
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">INKSIGHTS is building a proprietary dataset covering the conditions that shape tattoo-studio performance: visibility, enquiries, bookings, capacity, cancellations, transaction value, retention and market signals.</p>
         </div>
       </section>
-      <CtaSection title="Start with your studio's actual constraint." description="Start with the free Studio Growth Check. Explore a focused visibility fix or the £395 Studio Intelligence Audit when the evidence calls for a closer look." />
+      <CtaSection title="Start with your studio's actual constraint." description="Start with the free Studio Growth Check, or claim a £395 founding place on the Studio Opportunity Audit when the evidence calls for a closer look." />
     </PublicShell>
   );
 }

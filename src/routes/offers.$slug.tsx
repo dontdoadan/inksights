@@ -19,32 +19,10 @@ import { trackWebsiteEvent } from "@/lib/website-events";
 import { getPublicOffer, growthLeverLabels } from "@/lib/offer-data";
 
 const OFFER_SEO: Record<string, { title: string; description: string }> = {
-  "primary-constraint-programme": { title: "Tattoo Studio Improvement Programme | INKSIGHTS", description: "Implement one evidenced studio priority with an INKSIGHTS Primary Constraint Programme. Scope, price, responsibilities and outcome review agreed in writing." },
-  "founding-studio-pilot": { title: "Founding Studio Pilot: Scope & Cost | INKSIGHTS", description: "Application-only implementation for one UK tattoo studio: £1,500 setup plus £750/month for three months. Review scope, requirements and minimum commitment." },
   "studio-intelligence-audit": {
     title: "Tattoo Studio Business Audit UK | INKSIGHTS",
     description:
       "The INKSIGHTS Studio Opportunity Audit: £395 founding price for the first five UK tattoo studios, then £595, no VAT added. Written findings in five working days and a 60-minute findings session.",
-  },
-  "72-hour-visibility-fix": {
-    title: "Tattoo Studio SEO & Google Visibility Fix | INKSIGHTS",
-    description:
-      "£249 one-off visibility fix for UK tattoo studios. Profile, local-search and booking-route corrections over three working days once intake and access are complete.",
-  },
-  "visibility-watch": {
-    title: "Tattoo Studio Google Visibility Monitoring | INKSIGHTS",
-    description:
-      "£99/month Visibility Watch for UK tattoo studios. Monitor agreed search, public-profile and reputation changes, with prioritised actions when needed.",
-  },
-  "revenue-audit": {
-    title: "Tattoo Studio Revenue Audit UK | INKSIGHTS",
-    description:
-      "Diagnose tattoo studio revenue leakage across enquiries, bookings, capacity, cancellations, transaction value, repeat work and measurement.",
-  },
-  "booking-retention-engine": {
-    title: "Tattoo Studio Booking & Retention System | INKSIGHTS",
-    description:
-      "Build a controlled tattoo studio enquiry, booking, reminder, cancellation, follow-up and client-retention system around the studio's real workflow.",
   },
 };
 
@@ -118,8 +96,8 @@ function OfferPage() {
   if (!offer) {
     return (
       <PublicShell>
-        <PageHero eyebrow="Offer not found" title="This solution is not currently published." description="Return to the complete INKSIGHTS offer catalogue." compact>
-          <PrimaryButton href="/offers">View all solutions</PrimaryButton>
+        <PageHero eyebrow="Offer not found" title="This solution is not currently published." description="Return to the current INKSIGHTS services." compact>
+          <PrimaryButton href="/offers">View current services</PrimaryButton>
         </PageHero>
       </PublicShell>
     );

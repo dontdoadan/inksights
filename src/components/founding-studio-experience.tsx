@@ -112,7 +112,7 @@ export function FoundingStudioInviteExperience({ token }: { token: string }) {
       <meta name="robots" content="noindex,nofollow,noarchive" />
       <PageHero
         eyebrow="Private Founding Studio invitation"
-        title="INKSIGHTS Studio Intelligence Audit"
+        title="INKSIGHTS Studio Opportunity Audit"
         description={`A founder-authorised invitation for ${invite.studio_name}. The standard £395 Audit fee has been fully waived for this engagement.`}
       >
         <button
@@ -129,7 +129,7 @@ export function FoundingStudioInviteExperience({ token }: { token: string }) {
       <section className="border-b border-border bg-ink">
         <div className="mx-auto max-w-5xl px-6 py-12 md:py-16">
           <div className="grid gap-5 md:grid-cols-3">
-            <ValueCard label="Studio Intelligence Audit" value={formatMinorGbp(invite.list_value_minor)} />
+            <ValueCard label="Studio Opportunity Audit" value={formatMinorGbp(invite.list_value_minor)} />
             <ValueCard label="Founding Studio Waiver" value={`−${formatMinorGbp(invite.waiver_amount_minor)}`} emphasis />
             <ValueCard label="Due today" value={formatMinorGbp(invite.amount_due_minor)} emphasis />
           </div>
@@ -150,7 +150,7 @@ export function FoundingStudioInviteExperience({ token }: { token: string }) {
                 <Clock3 className="h-4 w-4" /> Invitation terms
               </div>
               <p className="mt-4 text-sm leading-relaxed text-ice">
-                This is a one-use private invitation. It does not change the public £395 price of the Studio Intelligence Audit.
+                This is a one-use private invitation. It does not change the public £395 price of the Studio Opportunity Audit.
               </p>
               <p className="mt-4 text-sm text-muted-foreground">Expires {new Date(invite.expires_at).toLocaleString("en-GB")}.</p>
               {statusText ? <p className="mt-4 text-sm font-semibold text-amber-200">{statusText}</p> : null}
@@ -256,7 +256,7 @@ export function FoundingStudioCompletionExperience({ sessionId }: { sessionId: s
         <meta name="robots" content="noindex,nofollow,noarchive" />
         <PageHero
           eyebrow="Founding Studio confirmed"
-          title="Your Studio Intelligence Audit is now in the delivery pipeline."
+          title="Your Studio Opportunity Audit is now in the delivery pipeline."
           description={`Thank you, ${completion.contact_name}. ${completion.studio_name}'s £395 Audit fee has been fully waived and your onboarding information is recorded.`}
           compact
         />
@@ -279,7 +279,7 @@ export function FoundingStudioCompletionExperience({ sessionId }: { sessionId: s
       <meta name="robots" content="noindex,nofollow,noarchive" />
       <PageHero
         eyebrow="Founding Studio confirmed"
-        title="Complete your Studio Intelligence Audit intake."
+        title="Complete your Studio Opportunity Audit intake."
         description={`Your £395 Audit fee has been fully waived. The final step is to give INKSIGHTS the operating context needed to start ${completion.studio_name}'s analysis.`}
         compact
       />

@@ -23,6 +23,11 @@ function TermsPage() {
       title="Website and Service Terms"
       description={`Policy version ${POLICY_VERSION}. These terms govern public website use. A paid engagement will also have an offer-specific scope, price, delivery terms and cancellation conditions.`}
     >
+      <h2>About INKSIGHTS</h2>
+      <p>INKSIGHTS is a UK business providing growth diagnostics and consultancy for established tattoo studios. INKSIGHTS is not a limited company. You can contact INKSIGHTS at <a href="mailto:support@getinksights.co.uk">support@getinksights.co.uk</a>.</p>
+      {/* TODO before go-live: insert the public business address here. Do not publish the terms page without it. */}
+      <p>Business address: [TO BE ADDED BEFORE GO-LIVE]</p>
+
       <h2>About the website</h2>
       <p>INKSIGHTS provides information, interactive tools and services intended primarily for UK tattoo studios, with a separate client-education resource section. Website access does not create a consultancy or service contract.</p>
 
@@ -37,12 +42,15 @@ function TermsPage() {
       <p>A paid engagement begins only when INKSIGHTS and the client agree the offer, scope, price, access, dependencies and delivery conditions. Where the public offer page and an agreed written scope differ, the later agreed written scope governs.</p>
       <p>Clients must provide accurate information, lawful access and timely approvals. Delays, withheld access, changed requirements or incomplete information may pause delivery, change delivery dates or require a revised scope and price.</p>
 
-      <h2>Current fixed-price and subscription terms</h2>
-      <p><strong>INKSIGHTS Studio Intelligence Audit:</strong> £395 one-off for one UK tattoo studio location, paid before work begins. The offer includes an evidence-led PDF report covering studio context, public visibility, competitors, website and booking journey, three prioritised opportunities and a 90-day plan, plus one 45–60 minute remote findings session. INKSIGHTS will email the intake request within one working day of successful payment, deliver the report within five working days after payment and complete intake, and offer the findings session within the following five working days. Working days exclude weekends and England and Wales bank holidays. Implementation and monitoring are not included.</p>
-      <p><strong>INKSIGHTS 72-Hour Studio Visibility Fix:</strong> £249 one-off, paid before work begins. The three-working-day delivery period begins only after payment, complete intake, required access and a named approver are in place.</p>
-      <p><strong>Tattoo Studio Visibility Watch:</strong> £99 per month, billed monthly in advance until cancelled. Cancellation must be completed before the next renewal to avoid the next charge. Service continues until the end of the paid billing period.</p>
-      <p><strong>INKSIGHTS Founding Studio Pilot:</strong> application-only. The standard minimum package is £1,500 installation plus £750 per month for a minimum three-month management term, totalling £3,750. The signed service order governs scope, access, delivery, early termination and any remaining commitment.</p>
-      <p>The Tattoo Studio Revenue Audit and Booking &amp; Retention Engine are scoped services. Their price and payment schedule are confirmed in writing after diagnosis; no public fixed price applies unless a later written offer states otherwise.</p>
+      <h2>Studio Opportunity Audit terms</h2>
+      <p><strong>INKSIGHTS Studio Opportunity Audit:</strong> £395 for each of the first five founding studios, then £595. No VAT is added. One established UK tattoo studio location per audit; multi-site analysis is quoted separately. Founding places are allocated in payment order and a place is not reserved until payment is received. Payment is in full upfront.</p>
+      <p>The audit includes identification of the single primary commercial constraint, a quantified opportunity range in owner-controlled gross profit with assumptions stated, a prioritised 90-day plan, and an honest next-step recommendation — including a recommendation not to buy further work where that is the right answer. Written findings are delivered within five working days of receiving complete data, followed by one 60-minute findings session scheduled within the next 10 working days. Working days exclude weekends and England and Wales bank holidays.</p>
+      <p>The client completes the data request within 10 business days of payment and attends the findings session. The delivery clock starts only when the data is complete enough to analyse. INKSIGHTS may decline and refund in full before work starts if the studio is not a fit or cannot provide the minimum data.</p>
+      <p>Implementation, ongoing support, artist-by-artist performance management, and financial, tax or legal advice are not included. No bookings or revenue are guaranteed. One round of factual corrections or clarification questions is included within seven calendar days of the findings session; new data or a new analysis is quoted separately.</p>
+      <p><strong>Refunds:</strong> a full refund applies if the client cancels before submitting data and before analysis begins, or if INKSIGHTS cannot deliver. Once analysis begins, the fee is non-refundable because the slot and work are committed.</p>
+      <p><strong>Founding exchange:</strong> in return for the founding price, the studio provides feedback and permits use of anonymised results. The studio is named only with separate written approval. Studio data is used only to deliver the audit and is not shared identifiably without permission.</p>
+      <p><strong>Audit credit:</strong> £150 of the audit fee comes off the price of a one-problem fix or the first month of a 90-day programme if it starts within 14 calendar days of the findings session. One credit per studio, no cash alternative, not transferable.</p>
+      <p>Any further work after the audit is scoped and priced in writing before it begins. No programme or monthly price is published on this website.</p>
 
       <h2>Performance-linked pricing</h2>
       <p>INKSIGHTS may offer an optional performance-linked fee only as part of a signed written scope. It is not a standalone public checkout product and there is no default public performance-fee percentage.</p>
@@ -51,12 +59,11 @@ function TermsPage() {
       <p>The client must be given the calculation and supporting evidence for review. Sample data, projections, unattributed revenue and changes outside the agreed scope are not billable uplift.</p>
 
       <h2>Cancellation and refunds</h2>
-      <p>Where INKSIGHTS cannot accept or commence a fixed-scope engagement, payment should be returned. Once client-specific work has begun, any refund is limited to undelivered work unless the written scope states otherwise or a legal right applies.</p>
-      <p>For monthly subscriptions, no partial-period refund is promised except where a legal right applies or INKSIGHTS agrees otherwise in writing. For minimum-term implementation or management packages, the signed service order governs early termination, completed work and any remaining commitment.</p>
+      <p>For the Studio Opportunity Audit, the refund rule above applies: full refund before data submission and before analysis begins, or if INKSIGHTS cannot deliver; non-refundable once analysis begins. For any other fixed-scope engagement, where INKSIGHTS cannot accept or commence the work, payment should be returned. Once client-specific work has begun, any refund is limited to undelivered work unless the written scope states otherwise or a legal right applies.</p>
       <p>Nothing in these terms limits a right that cannot lawfully be excluded.</p>
 
       <h2>Prices, tax and invoices</h2>
-      <p>Public prices are stated in pounds sterling. The live checkout, invoice or written proposal will show the applicable tax treatment. Do not assume that a displayed price is VAT-inclusive or VAT-exclusive unless that is stated on the relevant transaction document.</p>
+      <p>Public prices are stated in pounds sterling. INKSIGHTS is not VAT-registered, so no VAT is added to the audit price. The checkout, invoice or written proposal will confirm the amount payable.</p>
       <p>A public price does not guarantee availability, qualification or acceptance of a project.</p>
 
       <h2>No guaranteed commercial outcome</h2>
@@ -84,7 +91,7 @@ function TermsPage() {
       <p>These website terms are governed by the laws of England and Wales, subject to any mandatory consumer or local rights that apply.</p>
 
       <h2>Contact</h2>
-      <p>Questions can be submitted through the <a href="/contact">secure INKSIGHTS contact form</a> or by emailing <a href="mailto:contact@getinksights.co.uk">contact@getinksights.co.uk</a>.</p>
+      <p>Questions can be submitted through the <a href="/contact">secure INKSIGHTS contact form</a> or by emailing <a href="mailto:support@getinksights.co.uk">support@getinksights.co.uk</a>.</p>
     </LegalPage>
   );
 }

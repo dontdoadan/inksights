@@ -263,11 +263,11 @@ export function StudioTopicPage({ topic }: { topic: StudioTopic }) {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-mint">Need a deeper diagnosis?</p>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              The paid Studio Intelligence Audit combines search visibility with competitor, booking, capacity, retention and revenue evidence.
+              The paid Studio Opportunity Audit combines search visibility with competitor, booking, capacity, retention and revenue evidence.
             </p>
           </div>
           <a href="/offers/studio-intelligence-audit" className="font-bold text-mint hover:text-mint-soft">
-            View the Tattoo Studio Intelligence Audit →
+            View the Studio Opportunity Audit →
           </a>
         </div>
       </section>
