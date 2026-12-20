@@ -25,8 +25,7 @@ function TermsPage() {
     >
       <h2>About INKSIGHTS</h2>
       <p>INKSIGHTS is a UK business providing growth diagnostics and consultancy for established tattoo studios. INKSIGHTS is not a limited company. You can contact INKSIGHTS at <a href="mailto:support@getinksights.co.uk">support@getinksights.co.uk</a>.</p>
-      {/* TODO before go-live: insert the public business address here. Do not publish the terms page without it. */}
-      <p>Business address: [TO BE ADDED BEFORE GO-LIVE]</p>
+      <p>Business address: 21 Jacksons Way, CR0 8EX</p>
 
       <h2>About the website</h2>
       <p>INKSIGHTS provides information, interactive tools and services intended primarily for UK tattoo studios, with a separate client-education resource section. Website access does not create a consultancy or service contract.</p>
