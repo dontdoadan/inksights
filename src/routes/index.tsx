@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Reveal } from "@/components/interactive-home";
 import { JsonLd, PrimaryButton, PublicShell, SecondaryButton } from "@/components/public-site";
 
@@ -126,7 +126,7 @@ function SignalModel() {
   const signal = signals[active];
 
   return (
-    <div className="rounded-3xl border border-mint/30 bg-ink p-6 shadow-2xl shadow-black/40 md:p-7" aria-label="Illustrative studio signal model">
+    <div className="glow-card rounded-3xl border border-mint/30 bg-ink p-6 shadow-2xl shadow-black/40 md:p-7" aria-label="Illustrative studio signal model">
       <div className="flex items-center justify-between gap-3">
         <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Studio signal model</span>
         <span className="whitespace-nowrap rounded-full bg-mint-soft px-3 py-1 text-[11px] font-bold tracking-wide text-ink-deep">Illustrative example</span>
@@ -157,14 +157,14 @@ function SignalModel() {
                 </span>
               </span>
               <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-border/60" aria-hidden="true">
-                <span className="block h-full rounded-full bg-mint" style={{ width: `${item.score}%` }} />
+                <span className="signal-bar-fill block h-full rounded-full" style={{ "--signal-score": `${item.score}%`, "--signal-delay": `${index * 120}ms` } as CSSProperties} />
               </span>
             </button>
           );
         })}
       </div>
 
-      <div className="mt-5 min-h-24 border-t border-border pt-4" aria-live="polite">
+      <div key={signal.name} className="signal-detail-enter mt-5 min-h-24 border-t border-border pt-4" aria-live="polite">
         <h3 className="font-display text-base font-bold text-ice">{signal.title}</h3>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{signal.body}</p>
       </div>
@@ -228,7 +228,7 @@ function Index() {
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">For UK tattoo studio owners</p>
                 <h1 className="mt-5 max-w-[11ch] text-balance font-display text-5xl font-black leading-[1.04] tracking-tight text-ice sm:text-6xl xl:text-7xl">
-                  Know what is holding your studio back.
+                  Know what is holding <span className="hero-title-accent">your studio back.</span>
                 </h1>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
                   INKSIGHTS helps established UK tattoo studios find the problem worth fixing first — then measure what changes. Start free with your own figures. Choose paid help only when the next step is clear.
@@ -284,7 +284,7 @@ function Index() {
             {routes.map((route, index) => (
               <Reveal key={route.title} delay={index * 70} className="h-full">
                 <article
-                  className={`flex h-full flex-col rounded-3xl border p-7 ${
+                  className={`glow-card flex h-full flex-col rounded-3xl border p-7 ${
                     route.featured ? "border-mint bg-gradient-to-b from-mint/10 to-ink" : "border-border bg-ink"
                   }`}
                 >
@@ -332,7 +332,7 @@ function Index() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {diagnosisSteps.map(([number, title, text], index) => (
               <Reveal key={number} delay={index * 70} className="h-full">
-                <article className="h-full rounded-3xl border border-border bg-ink-deep p-7">
+                <article className="glow-card h-full rounded-3xl border border-border bg-ink-deep p-7">
                   <p className="text-sm font-black uppercase tracking-[0.14em] text-mint-soft">{number}</p>
                   <h3 className="mt-4 font-display text-xl font-black text-ice">{title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>
@@ -380,7 +380,7 @@ function Index() {
             </div>
 
             <Reveal delay={100}>
-              <div className="rounded-3xl border border-border bg-white p-7 shadow-2xl shadow-black/10 md:-rotate-1" aria-label="Illustrative sample audit report summary">
+              <div className="glow-card rounded-3xl border border-border bg-white p-7 shadow-2xl shadow-black/10 md:-rotate-1" aria-label="Illustrative sample audit report summary">
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Sample report · Illustrative</p>
                 <h3 className="mt-2 font-display text-[22px] font-black text-ice">Studio Intelligence Audit — summary</h3>
                 <dl className="mt-4">
@@ -415,7 +415,7 @@ function Index() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {resources.map(([href, kind, title, text, cta], index) => (
               <Reveal key={href} delay={index * 70} className="h-full">
-                <a href={href} className="block h-full rounded-3xl border border-border bg-ink p-7 transition hover:border-mint/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+                <a href={href} className="glow-card block h-full rounded-3xl border border-border bg-ink p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{kind}</p>
                   <h3 className="mt-3 font-display text-xl font-black text-ice">{title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{text}</p>
