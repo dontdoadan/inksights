@@ -1,65 +1,45 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ScrollProgress } from "@/components/interactive-home";
 
 const primaryNav = [
-  ["/solutions", "What we diagnose"],
+  ["/solutions", "Diagnose"],
   ["/offers", "Services"],
   ["/resources", "Resources"],
   ["/about", "About"],
+  ["/contact", "Contact"],
 ] as const;
 
-const menuGroups = [
+// Secondary destinations shown only in the mobile menu and footer,
+// grouped so the primary navigation stays to five items.
+const secondaryGroups = [
   {
-    title: "Solutions",
-    description: "Choose the smallest useful intervention for the studio's current constraint.",
+    title: "Services",
     links: [
-      ["/solutions", "What we fix", "Start with the commercial constraint"],
-      ["/offers", "All solutions", "Compare the full INKSIGHTS offer stack"],
-      ["/offers/72-hour-visibility-fix", "72-Hour Visibility Fix", "Repair urgent local visibility issues"],
-      ["/offers/studio-intelligence-audit", "£395 Studio Intelligence Audit", "A structured review and 90-day action plan"],
-      ["/offers/primary-constraint-programme", "Primary Constraint Programme", "Implement one agreed priority"],
-      ["/offers/booking-retention-engine", "Booking & Retention", "Improve booking control and repeat value"],
-      ["/offers/visibility-watch", "Visibility Watch", "Ongoing visibility monitoring"],
+      ["/offers/72-hour-visibility-fix", "72-Hour Visibility Fix"],
+      ["/offers/studio-intelligence-audit", "£395 Studio Intelligence Audit"],
+      ["/offers/primary-constraint-programme", "Primary Constraint Programme"],
+      ["/offers/visibility-watch", "Visibility Watch"],
     ],
   },
   {
     title: "Studio tools",
-    description: "Free diagnostics, benchmarks and commercial decision tools.",
     links: [
-      ["/resources", "Resource library", "Browse all free studio tools"],
-      ["/studio-growth-check", "Free Studio Growth Check", "Find the strongest commercial pressure"],
-      ["/tattoo-studio-visibility-scorecard", "Visibility Scorecard", "Check local search and booking visibility"],
-      ["/pricing-benchmark", "Pricing Benchmark", "Compare rates with UK reference bands"],
-      ["/growth-model", "Revenue Growth Model", "Model volume, value and frequency"],
-      ["/tattoo-studio-software", "Software Comparison", "Compare studio workflow platforms"],
-    ],
-  },
-  {
-    title: "Growth guides",
-    description: "Practical guidance across acquisition, booking, revenue and retention.",
-    links: [
-      ["/tattoo-studio-growth", "Studio growth", "Commercial growth systems for tattoo studios"],
-      ["/tattoo-studio-marketing", "Marketing", "Demand generation and positioning"],
-      ["/tattoo-studio-seo", "SEO & local search", "Improve discovery and search visibility"],
-      ["/tattoo-studio-booking", "Booking systems", "Turn enquiries into protected diary time"],
-      ["/tattoo-studio-client-retention", "Client retention", "Increase repeat projects and rebooking"],
-      ["/tattoo-studio-revenue", "Revenue", "Understand the commercial drivers behind revenue"],
-      ["/tattoo-studio-management", "Studio management", "Operational systems for studio owners"],
+      ["/tattoo-studio-visibility-scorecard", "Visibility Scorecard"],
+      ["/pricing-benchmark", "Pricing Benchmark"],
+      ["/growth-model", "Revenue Growth Model"],
+      ["/tattoo-studio-software", "Software comparison"],
     ],
   },
   {
     title: "Company",
-    description: "About INKSIGHTS, proof, support and contact routes.",
     links: [
-      ["/about", "About INKSIGHTS", "Why the platform exists and how it works"],
-      ["/case-studies", "Proof library", "Evidence, outcomes and studio examples"],
-      ["/research-methodology", "Research methodology", "How INKSIGHTS collects, labels and verifies evidence"],
-      ["/press", "Press & research", "Official INKSIGHTS identity, research and citation information"],
-      ["/contact", "Contact", "Speak to INKSIGHTS"],
-      ["/support", "Customer support", "Get help with an existing service"],
-      ["/auth", "Sign in", "Access your INKSIGHTS account"],
+      ["/case-studies", "Proof library"],
+      ["/research-methodology", "Research methodology"],
+      ["/press", "Press & research"],
+      ["/support", "Customer support"],
+      ["/auth", "Sign in"],
     ],
   },
 ] as const;
@@ -123,34 +103,23 @@ export function Logo({
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [expandedGroups, setExpandedGroups] = useState<string[]>(["Solutions", "Studio tools"]);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
-
     window.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", closeOnEscape);
-    };
+    return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
-  const toggleGroup = (title: string) => {
-    setExpandedGroups((current) =>
-      current.includes(title)
-        ? current.filter((item) => item !== title)
-        : [...current, title],
-    );
-  };
-
-  const closeMenu = () => setOpen(false);
+  const isActive = (href: string) =>
+    href === "/offers" ? pathname === "/offers" || pathname.startsWith("/offers/") : pathname === href;
 
   return (
     <>
@@ -159,134 +128,184 @@ export function SiteHeader() {
       </a>
 
       <header className="site-header sticky top-0 z-50 border-b border-border/50 bg-ink-deep/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-6">
-          <Link to="/" aria-label="INKSIGHTS home"><Logo variant="primary-dark" /></Link>
+        <div className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-6">
+          <Link to="/" aria-label="INKSIGHTS home" className="mr-auto shrink-0">
+            <Logo variant="primary-dark" />
+          </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-muted-foreground lg:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-7 text-[15px] font-semibold text-muted-foreground lg:flex" aria-label="Primary navigation">
             {primaryNav.map(([href, label]) => (
-              <a key={href} href={href} className="nav-link transition hover:text-mint">{label}</a>
+              <a
+                key={href}
+                href={href}
+                aria-current={isActive(href) ? "page" : undefined}
+                className={`nav-link inline-flex min-h-11 items-center transition hover:text-ice ${isActive(href) ? "text-ice after:!right-0" : ""}`}
+              >
+                {label}
+              </a>
             ))}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="/studio-growth-check"
-              className="shine-button hidden rounded-full bg-mint px-5 py-2.5 text-sm font-bold text-ink-deep transition hover:bg-mint-soft sm:inline-flex"
+              className="shine-button hidden min-h-11 items-center whitespace-nowrap rounded-full bg-mint px-5 py-2.5 text-sm font-bold text-ink-deep transition hover:bg-mint-soft sm:inline-flex"
             >
-              Free Studio Growth Check
+              Free Growth Check
             </a>
             <button
               type="button"
               aria-label={open ? "Close site menu" : "Open site menu"}
               aria-expanded={open}
-              aria-controls="site-menu-drawer"
+              aria-controls="mobile-site-menu"
               onClick={() => setOpen((value) => !value)}
-              className={`burger-menu-trigger ${open ? "is-open" : ""}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-bold text-ice transition hover:border-mint lg:hidden"
             >
-              <Menu className="h-5 w-5" aria-hidden="true" />
-              <span className="hidden text-sm font-bold sm:inline">Menu</span>
+              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              Menu
             </button>
           </div>
         </div>
+
+        {open ? (
+          <nav id="mobile-site-menu" aria-label="Mobile navigation" className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-border px-5 pb-6 pt-2 lg:hidden">
+            <ul>
+              {primaryNav.map(([href, label]) => (
+                <li key={href} className="border-b border-border/60">
+                  <a
+                    href={href}
+                    aria-current={isActive(href) ? "page" : undefined}
+                    className={`flex min-h-11 items-center py-2 font-bold ${isActive(href) ? "text-mint" : "text-ice"}`}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href="/studio-growth-check"
+              className="shine-button mt-5 flex min-h-12 items-center justify-center rounded-full bg-mint px-5 py-3 font-bold text-ink-deep"
+            >
+              Run the free Growth Check
+            </a>
+
+            {secondaryGroups.map((group) => (
+              <div key={group.title} className="mt-6">
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">{group.title}</h2>
+                <ul className="mt-2">
+                  {group.links.map(([href, label]) => (
+                    <li key={href}>
+                      <a href={href} className="flex min-h-11 items-center py-1.5 text-[15px] font-semibold text-muted-foreground transition hover:text-mint">
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        ) : null}
       </header>
-
-      {open ? (
-        <div className="site-menu-layer" role="presentation">
-          <button
-            type="button"
-            className="site-menu-backdrop"
-            aria-label="Close site menu"
-            onClick={closeMenu}
-          />
-          <aside
-            id="site-menu-drawer"
-            className="site-menu-drawer"
-            aria-label="Site navigation"
-            aria-modal="true"
-            role="dialog"
-          >
-            <div className="site-menu-drawer-header">
-              <Link to="/" onClick={closeMenu} aria-label="INKSIGHTS home">
-                <Logo variant="mono-white" />
-              </Link>
-              <button type="button" onClick={closeMenu} className="site-menu-close" aria-label="Close site menu">
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="site-menu-intro">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mint">Navigate INKSIGHTS</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Explore studio growth solutions, diagnostics, tools, guides and account routes.
-              </p>
-            </div>
-
-            <nav className="site-menu-groups" aria-label="Expanded site navigation">
-              {menuGroups.map((group) => {
-                const expanded = expandedGroups.includes(group.title);
-                return (
-                  <section key={group.title} className={`site-menu-group ${expanded ? "is-expanded" : ""}`}>
-                    <button
-                      type="button"
-                      className="site-menu-group-toggle"
-                      aria-expanded={expanded}
-                      onClick={() => toggleGroup(group.title)}
-                    >
-                      <span>
-                        <strong>{group.title}</strong>
-                        <small>{group.description}</small>
-                      </span>
-                      <ChevronDown className="site-menu-chevron h-5 w-5" aria-hidden="true" />
-                    </button>
-
-                    {expanded ? (
-                      <div className="site-menu-subpages">
-                        {group.links.map(([href, label, description]) => (
-                          <a key={href} href={href} onClick={closeMenu} className="site-menu-subpage">
-                            <span>
-                              <strong>{label}</strong>
-                              <small>{description}</small>
-                            </span>
-                            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                          </a>
-                        ))}
-                      </div>
-                    ) : null}
-                  </section>
-                );
-              })}
-            </nav>
-
-            <div className="site-menu-actions">
-              <a href="/studio-growth-check" onClick={closeMenu} className="shine-button inline-flex min-h-12 items-center justify-center rounded-full bg-mint px-5 py-3 font-bold text-ink-deep">
-                Run the free Studio Growth Check
-              </a>
-              <a href="/contact" onClick={closeMenu} className="outline-button inline-flex min-h-12 items-center justify-center rounded-full border border-border px-5 py-3 font-bold text-ice">
-                Contact INKSIGHTS
-              </a>
-            </div>
-
-            <div className="site-menu-legal">
-              <a href="/privacy" onClick={closeMenu}>Privacy</a>
-              <a href="/cookies" onClick={closeMenu}>Cookies</a>
-              <a href="/terms" onClick={closeMenu}>Terms</a>
-              <a href="/accessibility" onClick={closeMenu}>Accessibility</a>
-            </div>
-          </aside>
-        </div>
-      ) : null}
     </>
   );
 }
 
 export function SiteFooter() {
   const groups = [
-    { title: "Services", links: [["/solutions", "What we diagnose"], ["/offers", "All services"], ["/offers/studio-intelligence-audit", "£395 Studio Intelligence Audit"], ["/offers/primary-constraint-programme", "Primary Constraint Programme"], ["/offers/72-hour-visibility-fix", "72-Hour Visibility Fix"], ["/offers/visibility-watch", "Visibility Watch"], ["/offers/booking-retention-engine", "Booking & Retention"]] },
-    { title: "Studio tools", links: [["/studio-growth-check", "Free Studio Growth Check"], ["/tattoo-studio-visibility-scorecard", "Visibility Scorecard"], ["/tattoo-studio-software", "Software comparison"], ["/growth-model", "Revenue Growth Model"]] },
-    { title: "Growth guides", links: [["/tattoo-studio-growth", "Studio growth"], ["/tattoo-studio-marketing", "Marketing"], ["/tattoo-studio-seo", "SEO & local search"], ["/tattoo-studio-management", "Management"], ["/tattoo-studio-booking", "Booking systems"], ["/tattoo-studio-client-retention", "Client retention"], ["/tattoo-studio-revenue", "Revenue"]] },
-    { title: "Company", links: [["/about", "About INKSIGHTS"], ["/press", "Press & research"], ["/research-methodology", "Research methodology"], ["/case-studies", "Proof library"], ["/support", "Customer support"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/cookies", "Cookies"], ["/terms", "Terms"], ["/accessibility", "Accessibility"]] }
-  ];
-  return <footer className="border-t border-border bg-ink"><div className="mx-auto max-w-7xl px-6 py-14"><div className="grid gap-10 lg:grid-cols-[1.25fr_2fr]"><div><Logo variant="mono-white" /><p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">Growth intelligence, diagnostics and commercial systems designed specifically for UK tattoo studios.</p><a href="/contact" className="mt-5 inline-block text-sm font-semibold text-mint hover:text-mint-soft">Contact INKSIGHTS →</a><a href="mailto:contact@getinksights.co.uk" className="mt-3 block break-all text-sm font-semibold text-mint hover:text-mint-soft">contact@getinksights.co.uk</a></div><div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">{groups.map((group) => <div key={group.title}><h2 className="text-xs font-bold uppercase tracking-[0.16em] text-ice">{group.title}</h2><ul className="mt-4 space-y-3 text-sm text-muted-foreground">{group.links.map(([href, label]) => <li key={href}><a href={href} className="transition hover:text-mint">{label}</a></li>)}</ul></div>)}</div></div><div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} INKSIGHTS. All rights reserved.</p><button type="button" onClick={() => window.dispatchEvent(new Event("inksight:open-consent"))} className="text-left transition hover:text-mint">Change cookie preferences</button></div></div></footer>;
+    {
+      title: "Services",
+      links: [
+        ["/studio-growth-check", "Free Studio Growth Check"],
+        ["/offers/72-hour-visibility-fix", "72-Hour Visibility Fix"],
+        ["/offers/studio-intelligence-audit", "Studio Intelligence Audit"],
+        ["/offers", "All services"],
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        ["/resources", "Tools and guides"],
+        ["/solutions", "What we diagnose"],
+        ["/case-studies", "Evidence standard"],
+        ["/research-methodology", "Research methodology"],
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        ["/about", "About INKSIGHTS"],
+        ["/contact", "Contact"],
+        ["/support", "Customer support"],
+        ["/press", "Press & research"],
+        ["/auth", "Sign in"],
+      ],
+    },
+  ] as const;
+
+  const legalLinks = [
+    ["/privacy", "Privacy"],
+    ["/terms", "Terms"],
+    ["/cookies", "Cookies"],
+    ["/accessibility", "Accessibility"],
+  ] as const;
+
+  return (
+    <footer className="border-t border-border bg-ink">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Logo variant="mono-white" />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Growth intelligence, diagnostics and commercial systems designed specifically for UK tattoo studios.
+            </p>
+            <a href="mailto:contact@getinksights.co.uk" className="mt-4 inline-flex min-h-11 items-center break-all text-sm font-semibold text-mint hover:text-mint-soft">
+              contact@getinksights.co.uk
+            </a>
+            <a
+              href="mailto:contact@getinksights.co.uk?subject=Industry%20enquiry"
+              className="flex min-h-11 items-center text-sm font-semibold text-mint hover:text-mint-soft"
+            >
+              Industry enquiries
+            </a>
+          </div>
+
+          {groups.map((group) => (
+            <nav key={group.title} aria-label={group.title}>
+              <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-ice">{group.title}</h2>
+              <ul className="mt-3">
+                {group.links.map(([href, label]) => (
+                  <li key={href}>
+                    <a href={href} className="flex min-h-11 items-center py-1 text-sm text-muted-foreground transition hover:text-mint">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-5 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} INKSIGHTS. All rights reserved.</p>
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5">
+            {legalLinks.map(([href, label]) => (
+              <a key={href} href={href} className="inline-flex min-h-11 items-center transition hover:text-mint">
+                {label}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("inksight:open-consent"))}
+              className="inline-flex min-h-11 items-center text-left transition hover:text-mint"
+            >
+              Change cookie preferences
+            </button>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  );
 }
 
 export function PublicShell({ children }: { children: ReactNode }) {
