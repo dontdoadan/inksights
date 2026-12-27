@@ -4,11 +4,14 @@ import test from "node:test";
 
 const serverSource = await readFile(new URL("../src/server.ts", import.meta.url), "utf8");
 
-test("legacy consumer tattoo URLs are redirected before TanStack routing", () => {
+test("legacy URLs are redirected before TanStack routing", () => {
   for (const path of [
     "/guides/full-sleeve-cost-uk",
     "/guides/grey-line-healing-week-by-week",
     "/tools/tattoo-pain-chart-reality-check",
+    "/free-check",
+    "/services",
+    "/offers/visibility-fix",
   ]) {
     assert.match(serverSource, new RegExp(path.replaceAll("/", "\\/")));
   }
