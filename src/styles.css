@@ -1986,3 +1986,102 @@ h3 { line-height: 1.25; }
     transition: none !important;
   }
 }
+
+/* Homepage rebuild animation layer — reusable primitives for the
+   remaining-pages rebuild. Transform/opacity only; no layout shift.
+   Mouse glow itself is .site-pointer-glow (pointer-fine only, above). */
+
+/* Card with cursor spotlight, hover lift and border glow.
+   Spotlight position is fed by SiteEffects via --spotlight-x/y. */
+.glow-card {
+  position: relative;
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 320ms ease,
+    box-shadow 320ms ease;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    color-mix(in oklab, var(--mint) 13%, transparent),
+    transparent 65%
+  );
+  transition: opacity 320ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glow-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in oklab, var(--mint) 55%, var(--border));
+    box-shadow:
+      0 30px 70px -42px color-mix(in oklab, var(--mint) 55%, black),
+      0 0 0 1px color-mix(in oklab, var(--mint) 18%, transparent);
+  }
+  .glow-card:hover::before,
+  .glow-card.is-spotlight-active::before { opacity: 1; }
+  .brand-light .glow-card:hover {
+    box-shadow: 0 30px 60px -38px rgba(0, 102, 95, 0.45);
+  }
+}
+
+/* Animated signal bars: grow to score on first paint, staggered. */
+.signal-bar-fill {
+  width: var(--signal-score, 0%);
+  background: linear-gradient(90deg, var(--mint), var(--mint-soft));
+  box-shadow: 0 0 12px color-mix(in oklab, var(--mint) 65%, transparent);
+  transform-origin: left center;
+  animation: signal-bar-grow 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--signal-delay, 0ms) both;
+}
+@keyframes signal-bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Signal detail cross-fade when the selected signal changes. */
+.signal-detail-enter {
+  animation: signal-detail-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes signal-detail-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero headline accent: slow mint gradient drift. */
+.hero-title-accent {
+  background: linear-gradient(100deg, var(--mint) 0%, var(--mint-soft) 45%, var(--mint) 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-accent-drift 7s ease-in-out infinite alternate;
+}
+@keyframes hero-accent-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* Outline buttons get the same lift language as primary buttons. */
+@media (hover: hover) and (pointer: fine) {
+  .outline-button {
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+  }
+  .outline-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -22px color-mix(in oklab, var(--mint) 60%, black);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-card,
+  .glow-card::before,
+  .outline-button { transition: none !important; }
+  .glow-card:hover { transform: none !important; }
+  .signal-bar-fill,
+  .signal-detail-enter,
+  .hero-title-accent { animation: none !important; }
+}

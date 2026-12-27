@@ -41,12 +41,12 @@ export function SiteEffects() {
 
         const element = event.target instanceof Element ? event.target : null;
         const interactive = element?.closest(
-          ".interactive-card, .revenue-leakage-step, .shine-button, .outline-button, .signal-metric, .journey-node",
+          ".interactive-card, .glow-card, .revenue-leakage-step, .shine-button, .outline-button, .signal-metric, .journey-node",
         );
         root.classList.toggle("pointer-over-interactive", Boolean(interactive));
 
         const nextSpotlight = element?.closest<HTMLElement>(
-          ".interactive-card, .revenue-leakage-step, .journey-focus-card",
+          ".interactive-card, .glow-card, .revenue-leakage-step, .journey-focus-card",
         ) ?? null;
         if (nextSpotlight !== spotlightTarget) {
           resetSpotlight();
