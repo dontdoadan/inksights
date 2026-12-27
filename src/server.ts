@@ -12,6 +12,9 @@ const LEGACY_REDIRECTS = new Map<string, string>([
   ["/guides/full-sleeve-cost-uk", "/resources"],
   ["/guides/grey-line-healing-week-by-week", "/resources"],
   ["/tools/tattoo-pain-chart-reality-check", "/resources"],
+  ["/free-check", "/studio-growth-check"],
+  ["/services", "/offers"],
+  ["/offers/visibility-fix", "/offers/72-hour-visibility-fix"],
 ]);
 const NOINDEX_PATH_PREFIXES = [
   "/auth",
