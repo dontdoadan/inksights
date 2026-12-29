@@ -73,7 +73,7 @@ export const publicOffers: PublicOffer[] = [
     billing: "One-time payment before the audit begins; no subscription",
     commercialStatus: "Available to purchase now",
     policyVersion: OFFER_POLICY_VERSION,
-    stripePriceId: "price_1UG09NCX6YhLOssgi93xsGnH",
+    // Canonical checkout is the Stripe Payment Link; do not reuse the old inactive price reference.
     stripeMode: "payment",
     checkoutUrl: "https://buy.stripe.com/aFadR85i3bOieZndHt93y00",
     growthLevers: ["clients", "transaction_value", "purchase_frequency"],

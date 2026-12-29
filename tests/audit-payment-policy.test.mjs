@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { assessAuditCheckout, AUDIT_PAYMENT_LINK_ID } from '../supabase/functions/stripe-checkout-webhook-v1/audit-payment-policy.mjs';
+import { buildPaidOnboardingOutbox } from '../supabase/functions/stripe-checkout-webhook-v1/paid-onboarding-policy.mjs';
+const event = { livemode: true, type: 'checkout.session.completed' };
+const session = { id:'cs_live_fixture', object:'checkout.session', mode:'payment', status:'complete', payment_status:'paid', payment_link:AUDIT_PAYMENT_LINK_ID, currency:'gbp', amount_total:39500, metadata:{offer:'studio_opportunity_audit'} };
+const decide=(e={},s={})=>assessAuditCheckout({...event,...e},{...session,...s});
+test('active founding link is the approved origin',()=>assert.equal(AUDIT_PAYMENT_LINK_ID,'plink_1UoV8JCX6YhLOssgjwaawP42'));
+test('valid paid £395 founding event accepted',()=>assert.equal(decide().decision,'accept'));
+test('old inactive link rejected when audit claimed',()=>assert.deepEqual(decide({},{payment_link:'plink_1UG09jCX6YhLOssgBDzdEF5X'}),{decision:'reject',reason:'unverified_audit_checkout_origin'}));
+test('metadata alone cannot prove audit payment',()=>assert.equal(decide({},{payment_link:null,metadata:{offer:'studio_intelligence_audit'}}).decision,'reject'));
+test('unrelated checkout ignored',()=>assert.equal(decide({},{payment_link:'plink_other',metadata:{}}).decision,'ignore'));
+test('unpaid completed session ignored, never pending-upserted',()=>assert.deepEqual(decide({},{payment_status:'unpaid'}),{decision:'ignore',reason:'payment_not_confirmed'}));
+test('async event type alone cannot imply paid',()=>assert.equal(decide({type:'checkout.session.async_payment_succeeded'},{payment_status:'unpaid'}).decision,'ignore'));
+test('wrong amount rejected',()=>assert.equal(decide({},{amount_total:39499}).decision,'reject'));
+test('wrong currency rejected',()=>assert.equal(decide({},{currency:'usd'}).decision,'reject'));
+test('incomplete session ignored',()=>assert.equal(decide({},{status:'open'}).decision,'ignore'));
+test('non-live event ignored',()=>assert.equal(decide({livemode:false}).decision,'ignore'));
+test('wrong mode rejected',()=>assert.equal(decide({},{mode:'subscription'}).decision,'reject'));
+test('malformed checkout rejected',()=>assert.equal(assessAuditCheckout(event,null).decision,'reject'));
+test('paid onboarding outbox is idempotent and queues alert plus intake',()=>{
+  const out=buildPaidOnboardingOutbox({sessionId:'cs_1',contactId:'contact_1',email:'buyer@example.com',name:'Buyer',studio:'Studio',amountTotal:39500,currency:'gbp',paymentLink:AUDIT_PAYMENT_LINK_ID});
+  assert.equal(out.idempotency_key,'stripe_checkout_paid:cs_1');
+  assert.equal(out.payload.onboarding.daniel_alert.status,'queued');
+  assert.equal(out.payload.onboarding.intake_status,'queued');
+  assert.equal(out.payload.onboarding.clock_status,'not_started_until_complete_intake');
+});
+test('paid onboarding outbox fails closed without identity',()=>assert.throws(()=>buildPaidOnboardingOutbox({sessionId:'cs_1'}),/paid_onboarding_identity_missing/));
