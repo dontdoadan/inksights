@@ -37,7 +37,8 @@ Dark system:
 - Ink Deep — `#0A0F14`
 - Ink — `#101B23`
 - Ink Elevated / Slate — `#1F2937`
-- Signal Teal — `#00E5D1`
+- INKSIGHTS Navy (logo) — `#0D213C`
+- Signal Teal / Mint (UI accent only, never in logo) — `#00E5D1`
 - Signal Teal Soft — `#70F4E6`
 - Deep Teal — `#00B3A6`
 - Cool Grey — `#94A3B8`
@@ -71,7 +72,7 @@ Display/headings are bold, geometric and tightly tracked. Labels use tracked upp
 - Micro symbol: `/brand/logo-v3/icon-micro.svg`
 - Favicon: `/favicon.svg`
 
-The official website logo system is derived from `INKSIGHTS_Full_Logo_Kit_v3.zip`. The three ascending bars remain the canonical small-format symbol and should read as data / progression / growth. Use the appropriate dark, light, monochrome or icon variant rather than recolouring the artwork ad hoc.
+Approved 29 December 2026 by Daniel Hughes: the website logo is his active brand style — a monochrome, single-colour, bold, slightly rounded three-bar mark and wordmark (Gap 36 icon-to-wordmark spacing, 22% avatar inset, one-bar-width clear space). Navy `#0D213C` on light surfaces, white on dark, black for mono print. Mint `#00E5D1` is a UI accent only and never appears in the logo; no teal gradient logo anywhere. Asset paths under `public/brand/logo-v3/` are retained for stability; their contents are the monochrome system.
 
 ### Visual language
 
