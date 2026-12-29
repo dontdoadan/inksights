@@ -5,7 +5,7 @@ Authority: production implementation
 Canonical website: https://getinksights.co.uk  
 Repository: `dontdoadan/inksights`  
 Canonical branch: `main`  
-Current brand baseline commit: `d0f1461d814c95a13dba2220aab6bd98475ab67b`
+Current brand baseline: Direction C v3.2.0, approved 29 December 2026 (see changelog; baseline commit is the merge commit of the Direction C website update)
 
 ## Authority rule
 
@@ -72,7 +72,15 @@ Display/headings are bold, geometric and tightly tracked. Labels use tracked upp
 - Micro symbol: `/brand/logo-v3/icon-micro.svg`
 - Favicon: `/favicon.svg`
 
-Approved 29 December 2026 by Daniel Hughes: the website logo is his active brand style — a monochrome, single-colour, bold, slightly rounded three-bar mark and wordmark (Gap 36 icon-to-wordmark spacing, 22% avatar inset, one-bar-width clear space). Navy `#0D213C` on light surfaces, white on dark, black for mono print. Mint `#00E5D1` is a UI accent only and never appears in the logo; no teal gradient logo anywhere. Asset paths under `public/brand/logo-v3/` are retained for stability; their contents are the monochrome system.
+Approved 29 December 2026 by Daniel Hughes (22:37 GMT): **Direction C — Extra bold & round**, canonical version **v3.2.0**, superseding the earlier slightly-rounded monochrome mark approved the same day. The logo is a monochrome, single-colour, full-pill three-bar mark and wordmark: bar width 76 units, bar gap 8 units, corner radius 38 units (50% of bar width), bar heights 92/136/188 units, Gap 36 icon-to-wordmark spacing, 22% avatar/favicon inset, one-bar-width clear space. Navy `#0D213C` on light surfaces, white on dark, black `#0A0F14` for mono print. Mint `#00E5D1` is a UI accent only and never appears in the logo; no gradients in the logo. Asset paths under `public/brand/logo-v3/` are retained for stability; their contents are the Direction C system. Favicon and apple-touch icon use the 22%-inset avatar geometry; the OG image (`public/brand/og-logo.svg`) is the white C lockup centred on navy.
+
+### Direction C geometry and type (v3.2.0)
+
+- Radii: 8 / 16 / 24 / 32 / 40 / pill px; cards 32px.
+- Headings: Poppins 700; web display 64px, H1 44px, H2 34px, H3 24px, fluid via `clamp()` for small screens.
+- Pill buttons: 16px × 32px padding, 56px minimum height; touch targets at least 48px.
+- Icon stroke 2.75; hairlines 1.5px, standard lines 2px, emphasis/data strokes 3px and up; focus outline 3px.
+- Number style A (Poppins Bold refined, approved 29 December 2026): display/KPI/price numbers at true Poppins 700, tabular/lining figures, −0.02em tracking; £ and % symbols at 62% of the figure size, decimal fractions at 78%, units at 62%. Implemented as `.num-display` / `.num-sym` / `.num-frac` / `.num-unit` / `.num-table` in `src/styles.css` and the `FormattedNumber` component in `src/components/public-site.tsx`, which preserves the exact text/value it formats.
 
 ### Visual language
 

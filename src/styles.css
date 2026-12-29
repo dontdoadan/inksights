@@ -2101,3 +2101,128 @@ h3 { line-height: 1.25; }
   .growth-check-step { animation: none !important; }
   .growth-check-progress { transition: none !important; }
 }
+
+/* ==========================================================================
+   INKSIGHTS Direction C — Extra bold & round + Number style A (v3.2.0)
+   Approved by Daniel Hughes, 29 December 2026.
+   Logo: full-pill bars 76u wide, 8u gap, 38u radius, Gap 36, navy #0D213C /
+   white / black, 22% avatar inset. Mint is a UI accent only, never in logo.
+   This layer only restyles geometry/type; copy, offers, prices, CTA
+   destinations, enquiry-only behaviour, forms and analytics are unchanged.
+   ========================================================================== */
+:root {
+  --brand-navy: #0D213C;
+  --radius-xs: 8px;
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --radius-xl: 40px;
+  --radius-pill: 999px;
+  --text-display: 64px;
+  --text-h1: 44px;
+  --text-h2: 34px;
+  --text-h3: 24px;
+  --weight-heading: 700;
+  --line-hairline: 1.5px;
+  --line-standard: 2px;
+  --line-emphasis: 3px;
+  --icon-stroke: 2.75;
+  --num-weight-display: 700;
+  --num-tracking: -0.02em;
+  --num-symbol-scale: 0.62;
+  --num-fraction-scale: 0.78;
+  --num-unit-scale: 0.62;
+  --num-weight-table: 600;
+}
+
+/* Headings: Poppins 700 at the C scale. Utility sizes are remapped so the
+   largest display type caps at 64px, H1-scale at 44px, H2-scale at 34px and
+   H3-scale at 24px, each fluid via clamp for small screens. */
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: var(--weight-heading); letter-spacing: -0.02em; }
+.text-7xl { font-size: clamp(2.75rem, 8vw, var(--text-display)); line-height: 1.04; }
+.text-6xl { font-size: clamp(2.25rem, 6vw, var(--text-h1)); line-height: 1.08; }
+.text-5xl { font-size: clamp(2rem, 5vw, var(--text-h2)); line-height: 1.12; }
+.text-4xl { font-size: clamp(1.875rem, 4.5vw, var(--text-h2)); line-height: 1.15; }
+.text-3xl { font-size: clamp(1.625rem, 3.5vw, 1.875rem); line-height: 1.18; }
+.text-2xl { font-size: clamp(1.375rem, 3vw, var(--text-h3)); line-height: 1.22; }
+@media (min-width: 640px) {
+  .sm\:text-6xl { font-size: clamp(2.5rem, 6vw, var(--text-h1)); line-height: 1.08; }
+  .sm\:text-5xl { font-size: clamp(2rem, 5vw, var(--text-h2)); line-height: 1.12; }
+  .sm\:text-4xl { font-size: clamp(1.875rem, 4.5vw, var(--text-h2)); line-height: 1.15; }
+  .sm\:text-3xl { font-size: clamp(1.625rem, 3.5vw, 1.875rem); line-height: 1.18; }
+}
+@media (min-width: 768px) {
+  .md\:text-7xl { font-size: clamp(3rem, 7vw, var(--text-display)); line-height: 1.04; }
+  .md\:text-6xl { font-size: clamp(2.5rem, 5.5vw, var(--text-h1)); line-height: 1.08; }
+  .md\:text-5xl { font-size: clamp(2rem, 4.5vw, var(--text-h2)); line-height: 1.12; }
+  .md\:text-4xl { font-size: clamp(1.875rem, 4vw, var(--text-h2)); line-height: 1.15; }
+}
+@media (min-width: 1280px) {
+  .xl\:text-7xl { font-size: var(--text-display); line-height: 1.04; }
+}
+.article-prose h2 { font-size: clamp(1.75rem, 4vw, var(--text-h2)); }
+.article-prose h3 { font-size: clamp(1.375rem, 3vw, var(--text-h3)); }
+
+/* Radii: 8 / 16 / 24 / 32 / 40 / pill. Cards sit at 32px. */
+.rounded-md { border-radius: var(--radius-xs); }
+.rounded-lg { border-radius: var(--radius-sm); }
+.rounded-xl { border-radius: var(--radius-md); }
+.rounded-2xl { border-radius: var(--radius-lg); }
+.rounded-3xl { border-radius: var(--radius-xl); }
+.rounded-full { border-radius: var(--radius-pill); }
+.form-control { border-radius: var(--radius-sm); min-height: 56px; padding: 16px; }
+.signal-metric { border-radius: var(--radius-md); }
+.hero-signal-panel { border-radius: var(--radius-lg); }
+
+/* Pill buttons: 16px x 32px padding, 56px minimum height. */
+.shine-button, .outline-button {
+  min-height: 56px;
+  padding: 16px 32px;
+  border-radius: var(--radius-pill);
+}
+
+/* Touch targets: nothing interactive below 48px tall. */
+.min-h-11 { min-height: 48px; }
+.min-h-12 { min-height: 48px; }
+
+/* Icons and lines: bolder strokes throughout. */
+svg.lucide { stroke-width: var(--icon-stroke); }
+.border { border-width: var(--line-hairline); }
+.border-t { border-top-width: var(--line-hairline); }
+.border-b { border-bottom-width: var(--line-hairline); }
+.border-l { border-left-width: var(--line-hairline); }
+.border-r { border-right-width: var(--line-hairline); }
+.border-x { border-left-width: var(--line-hairline); border-right-width: var(--line-hairline); }
+.border-y { border-top-width: var(--line-hairline); border-bottom-width: var(--line-hairline); }
+.radar-ring, .observatory-ring { border-width: var(--line-hairline); }
+.radar-axis-x, .observatory-axis-x { height: var(--line-hairline); }
+.radar-axis-y, .observatory-axis-y { width: var(--line-hairline); }
+.journey-rail { height: var(--line-emphasis); }
+.site-scroll-progress { height: var(--line-emphasis); }
+.nav-link::after { height: var(--line-standard); }
+.signal-metric .h-1\.5, .signal-bar-fill { min-height: 8px; }
+
+/* Focus: 3px, always visible. */
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+
+/* Number style A — Poppins Bold refined: true 700, tabular/lining figures,
+   tight tracking; £/% at 62%, decimal fraction at 78%, units at 62%. */
+.num-display {
+  font-family: var(--font-display);
+  font-weight: var(--num-weight-display);
+  letter-spacing: var(--num-tracking);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.num-sym { font-size: calc(1em * var(--num-symbol-scale)); }
+.num-frac { font-size: calc(1em * var(--num-fraction-scale)); }
+.num-unit { font-size: calc(1em * var(--num-unit-scale)); }
+.num-table { font-weight: var(--num-weight-table); font-variant-numeric: tabular-nums lining-nums; }
+.journey-score span { font-weight: var(--num-weight-display); letter-spacing: var(--num-tracking); font-variant-numeric: tabular-nums lining-nums; }
+
+/* Logo clear space: one bar width (76/1653 of the 210px lockup ≈ 10px) is
+   exceeded by the header/footer container padding (20-24px horizontal,
+   12px+ vertical in the header, 56px in the footer). Keep media fluid so
+   nothing can push the page sideways on small screens. */
+.brand-logo { max-width: 100%; }
+img, svg, video { max-width: 100%; }
+html, body { overflow-x: clip; }

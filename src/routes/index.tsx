@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { Reveal } from "@/components/interactive-home";
-import { JsonLd, PrimaryButton, PublicShell, SecondaryButton } from "@/components/public-site";
+import { FormattedNumber, JsonLd, PrimaryButton, PublicShell, SecondaryButton } from "@/components/public-site";
 
 const CANONICAL_URL = "https://getinksights.co.uk/";
 
@@ -151,9 +151,9 @@ function SignalModel() {
             >
               <span className="flex items-baseline justify-between gap-4">
                 <span className="font-bold text-ice">{item.name}</span>
-                <span className="font-display text-xl font-black text-mint-soft">
+                <span className="num-display font-display text-xl font-black text-mint-soft">
                   {item.score}
-                  <small className="text-xs font-bold text-muted-foreground">/100</small>
+                  <small className="num-unit text-xs font-bold text-muted-foreground">/100</small>
                 </span>
               </span>
               <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-border/60" aria-hidden="true">
@@ -294,7 +294,7 @@ function Index() {
                   <ul className="mt-5 space-y-2 border-t border-border pt-5 text-[15px] leading-relaxed text-muted-foreground">
                     {route.meta.map(([label, value]) => (
                       <li key={label}>
-                        <strong className="text-ice">{label}:</strong> {value}
+                        <strong className="text-ice">{label}:</strong> {label === "Price" ? <FormattedNumber value={value} /> : value}
                       </li>
                     ))}
                   </ul>

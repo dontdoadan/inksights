@@ -223,7 +223,7 @@ export function HeroSignalPanel() {
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">{metric.label}</span>
-                  <span className="font-display text-2xl font-black text-mint">{metric.value}</span>
+                  <span className="num-display font-display text-2xl font-black text-mint">{metric.value}</span>
                 </div>
                 <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink-deep/80">
                   <span className="signal-meter" style={{ width: `${metric.value}%` }} />
@@ -342,8 +342,8 @@ export function InteractiveJourney() {
                     <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{step.description}</p>
                   </div>
                   <div className="journey-score">
-                    <span>{step.score}</span>
-                    <small>/100</small>
+                    <span className="num-display">{step.score}</span>
+                    <small className="num-unit">/100</small>
                   </div>
                 </div>
 
