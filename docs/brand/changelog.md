@@ -1,5 +1,14 @@
 # INKSIGHTS Brand Source-of-Truth Changelog
 
+## 2026-12-29 — Direction C Extra bold & round + Number style A canonical (v3.2.0)
+
+Status: ACTIVE
+
+- Daniel Hughes approved Direction C (22:37 GMT): full-pill three-bar logo, bar width 76 units, gap 8, radius 38, Gap 36, navy `#0D213C` / white / black, 22% avatar/favicon inset, one-bar-width clear space. Supersedes the slightly-rounded monochrome mark approved earlier on 29 December 2026.
+- Number style A approved: Poppins Bold refined for display/KPI/price numbers — true 700, tabular/lining, −0.02em, £/% at 62%, decimal fraction at 78%, units at 62%.
+- Website updated to match: logo assets at the existing `public/brand/logo-v3/` paths, favicon, apple-touch icon and OG image replaced with Direction C geometry; inline hero/CTA icon geometry updated; radii 8/16/24/32/40/pill (cards 32px); heading scale display 64 / H1 44 / H2 34 / H3 24 (Poppins 700, `clamp()`); pill buttons 16×32px padding, 56px minimum height; 48px touch targets; icon stroke 2.75; thicker lines/data strokes; 3px focus outline.
+- Copy, offers, prices (£249 / £395 founding then £595 / £99), CTA destinations, enquiry-only audit behaviour, forms, analytics, consent and routes/redirects unchanged. No checkout re-enabled and no Stripe links added.
+
 ## 2026-12-29 — Monochrome logo approved as active brand style
 
 Status: ACTIVE

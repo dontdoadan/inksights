@@ -254,9 +254,9 @@ function MeasureSelector() {
                     <Icon className="h-5 w-5 text-mint" aria-hidden="true" />
                     {item.name}
                   </span>
-                  <span className="font-display text-2xl font-black text-mint">
+                  <span className="num-display font-display text-2xl font-black text-mint">
                     {item.score}
-                    <small className="text-xs font-bold text-muted-foreground">/100</small>
+                    <small className="num-unit text-xs font-bold text-muted-foreground">/100</small>
                   </span>
                 </span>
                 <span className="mt-4 block h-1.5 overflow-hidden rounded-full bg-ink">

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Reveal } from "@/components/interactive-home";
-import { JsonLd, PageHero, PrimaryButton, PublicShell, SectionHeading } from "@/components/public-site";
+import { FormattedNumber, JsonLd, PageHero, PrimaryButton, PublicShell, SectionHeading } from "@/components/public-site";
 import { publicOffers } from "@/lib/offer-data";
 
 const CANONICAL_URL = "https://getinksights.co.uk/offers";
@@ -103,7 +103,7 @@ function ScopedOfferLink({ slug }: { slug: string }) {
     >
       <span className="flex flex-wrap items-start justify-between gap-3">
         <span className="font-display text-lg font-black text-ice">{offer.name}</span>
-        <span className="rounded-full border border-mint/30 bg-mint/10 px-3 py-1 text-xs font-bold text-mint">{offer.price}</span>
+        <span className="rounded-full border border-mint/30 bg-mint/10 px-3 py-1 text-xs font-bold text-mint"><FormattedNumber value={offer.price} /></span>
       </span>
       <span className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{offer.summary}</span>
       <span className="mt-5 inline-flex items-center gap-2 font-bold text-mint">
@@ -155,7 +155,7 @@ function OffersPage() {
                     {route.meta.map(([label, value]) => (
                       <div key={label} className="grid grid-cols-[64px_1fr] gap-3">
                         <dt className="font-bold text-ice">{label}</dt>
-                        <dd className="text-muted-foreground">{value}</dd>
+                        <dd className="text-muted-foreground">{label === "Price" ? <FormattedNumber value={value} /> : value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -200,9 +200,9 @@ function OffersPage() {
                   {comparison.map(([label, free, fix, audit]) => (
                     <tr key={label} className="border-b border-border/60 align-top last:border-b-0">
                       <th scope="row" className="p-5 font-bold text-ice">{label}</th>
-                      <td className="p-5 leading-relaxed text-muted-foreground">{free}</td>
-                      <td className="p-5 leading-relaxed text-muted-foreground">{fix}</td>
-                      <td className="p-5 leading-relaxed text-muted-foreground">{audit}</td>
+                      <td className="p-5 leading-relaxed text-muted-foreground">{label === "Price" ? <FormattedNumber value={free} /> : free}</td>
+                      <td className="p-5 leading-relaxed text-muted-foreground">{label === "Price" ? <FormattedNumber value={fix} /> : fix}</td>
+                      <td className="p-5 leading-relaxed text-muted-foreground">{label === "Price" ? <FormattedNumber value={audit} /> : audit}</td>
                     </tr>
                   ))}
                   <tr className="align-top">
@@ -239,7 +239,7 @@ function OffersPage() {
                         <span className="block text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">{label}</span>
                         <span className="mt-2 block font-display text-2xl font-black text-ice">{offer.name}</span>
                       </span>
-                      <span className="rounded-full border border-mint/30 bg-mint/10 px-3 py-1 text-xs font-bold text-mint">{offer.price}</span>
+                      <span className="rounded-full border border-mint/30 bg-mint/10 px-3 py-1 text-xs font-bold text-mint"><FormattedNumber value={offer.price} /></span>
                     </span>
                     <span className="mt-4 flex-1 leading-relaxed text-muted-foreground">{note}</span>
                     <span className="mt-6 inline-flex items-center gap-2 font-bold text-mint">

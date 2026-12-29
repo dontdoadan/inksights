@@ -7,7 +7,7 @@
     "url": "https://getinksights.co.uk",
     "repository": "dontdoadan/inksights",
     "branch": "main",
-    "baselineCommit": "d0f1461d814c95a13dba2220aab6bd98475ab67b",
+    "baselineCommit": "Direction C v3.2.0 website update merge commit (29 Dec 2026)",
     "precedence": [
       "production website",
       "production implementation source",
@@ -48,6 +48,31 @@
       "display": "Poppins",
       "body": "Poppins",
       "labels": "Poppins tracked uppercase"
+    },
+    "headingScalePx": {
+      "display": 64,
+      "h1": 44,
+      "h2": 34,
+      "h3": 24,
+      "weight": 700,
+      "responsive": "clamp()"
+    },
+    "numbers": {
+      "style": "A \u2014 Poppins Bold refined",
+      "weight": 700,
+      "trackingEm": -0.02,
+      "figures": "tabular lining",
+      "symbolScale": 0.62,
+      "fractionScale": 0.78,
+      "unitScale": 0.62,
+      "tableWeight": 600,
+      "classes": [
+        ".num-display",
+        ".num-sym",
+        ".num-frac",
+        ".num-unit",
+        ".num-table"
+      ]
     }
   },
   "color": {
@@ -137,14 +162,51 @@
     ]
   },
   "logo": {
-    "style": "monochrome single-colour bold slightly-rounded bars and wordmark",
+    "style": "monochrome single-colour extra-bold full-pill bars and wordmark (Direction C)",
+    "version": "3.2.0",
     "approved": "2026-12-29",
     "navy": "#0D213C",
     "onDark": "#FFFFFF",
+    "monoBlack": "#0A0F14",
+    "barWidthUnits": 76,
+    "barGapUnits": 8,
+    "barHeightsUnits": [
+      92,
+      136,
+      188
+    ],
+    "cornerRadiusUnits": 38,
     "iconToWordmarkGapUnits": 36,
     "avatarInsetPercent": 22,
     "clearSpace": "one bar width",
     "mintInLogo": false,
     "gradientInLogo": false
+  },
+  "version": "3.2.0",
+  "direction": "C \u2014 Extra bold & round",
+  "approved": "2026-12-29",
+  "geometry": {
+    "radiiPx": [
+      8,
+      16,
+      24,
+      32,
+      40,
+      "pill"
+    ],
+    "cardRadiusPx": 32,
+    "buttonPaddingPx": [
+      16,
+      32
+    ],
+    "buttonMinHeightPx": 56,
+    "touchTargetMinPx": 48,
+    "iconStroke": 2.75,
+    "lineWidthsPx": {
+      "hairline": 1.5,
+      "standard": 2,
+      "emphasis": 3
+    },
+    "focusOutlinePx": 3
   }
 }

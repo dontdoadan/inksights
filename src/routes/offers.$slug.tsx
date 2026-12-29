@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { FoundingStudioCompletionExperience, FoundingStudioInviteExperience } from "@/components/founding-studio-experience";
 import { Reveal } from "@/components/interactive-home";
 import {
+  FormattedNumber,
   JsonLd,
   PageHero,
   PrimaryButton,
@@ -200,7 +201,7 @@ function OfferPage() {
       <section aria-label="Offer facts" className="border-b border-border bg-ink">
         <div className="mx-auto max-w-7xl px-6 py-8">
           <div className="glow-card grid gap-6 rounded-3xl border border-border bg-ink-deep p-6 md:grid-cols-3 md:p-8">
-            <Info label="Price" value={offer.slug === "studio-intelligence-audit" ? "£395 founding place — five places, no VAT added, then £595" : offer.price} />
+            <Info label="Price" value={<FormattedNumber value={offer.slug === "studio-intelligence-audit" ? "£395 founding place — five places, no VAT added, then £595" : offer.price} />} />
             <Info label="Delivery" value={offer.timeframe} icon={<Clock3 className="h-5 w-5" aria-hidden="true" />} />
             <Info label="Fit" value={offer.idealFor[0]} />
           </div>
@@ -319,7 +320,7 @@ function OfferPage() {
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
           <div className="min-w-0 flex-1">
             <p className="truncate font-display text-sm font-black text-ice sm:text-base">{offer.name}</p>
-            <p className="truncate text-xs font-semibold text-mint-soft sm:text-sm">{offer.slug === "studio-intelligence-audit" ? "£395 founding place — five places, no VAT added, then £595" : offer.price}</p>
+            <p className="truncate text-xs font-semibold text-mint-soft sm:text-sm"><FormattedNumber value={offer.slug === "studio-intelligence-audit" ? "£395 founding place — five places, no VAT added, then £595" : offer.price} /></p>
           </div>
           <a href="/studio-growth-check" className="hidden min-h-11 items-center font-bold text-mint underline decoration-mint/40 underline-offset-4 hover:decoration-mint md:inline-flex">Run the free Growth Check</a>
           <OfferCta offer={offer} leadId={search.lead_id} auditId={search.audit_id} />
@@ -397,7 +398,7 @@ function CheckoutButton({
   );
 }
 
-function Info({ label, value, icon }: { label: string; value: string; icon?: ReactNode }) {
+function Info({ label, value, icon }: { label: string; value: ReactNode; icon?: ReactNode }) {
   return (
     <div>
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-mint">{icon}{label}</div>

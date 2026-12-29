@@ -47,9 +47,9 @@ const secondaryGroups = [
 type LogoVariant = "primary-dark" | "primary-light" | "mono-white" | "icon";
 
 const logoAssets: Record<LogoVariant, { src: string; width: number; height: number }> = {
-  "primary-dark": { src: "/brand/logo-v3/primary-dark.svg", width: 210, height: 40 },
-  "primary-light": { src: "/brand/logo-v3/primary-light.svg", width: 210, height: 40 },
-  "mono-white": { src: "/brand/logo-v3/mono-white.svg", width: 210, height: 40 },
+  "primary-dark": { src: "/brand/logo-v3/primary-dark.svg", width: 210, height: 39 },
+  "primary-light": { src: "/brand/logo-v3/primary-light.svg", width: 210, height: 39 },
+  "mono-white": { src: "/brand/logo-v3/mono-white.svg", width: 210, height: 39 },
   icon: { src: "/brand/logo-v3/icon-flat.svg", width: 52, height: 52 },
 };
 
@@ -73,9 +73,9 @@ export function Logo({
         aria-hidden={decorative ? true : undefined}
         className={`brand-logo brand-logo-icon brand-logo-motion-mark ${className}`}
       >
-        <rect className="brand-logo-bar brand-logo-bar-one" x="48" y="185" width="60" height="92" rx="18" fill="#FFFFFF" />
-        <rect className="brand-logo-bar brand-logo-bar-two" x="120" y="141" width="60" height="136" rx="18" fill="#FFFFFF" />
-        <rect className="brand-logo-bar brand-logo-bar-three" x="192" y="89" width="60" height="188" rx="18" fill="#FFFFFF" />
+        <rect className="brand-logo-bar brand-logo-bar-one" x="28" y="185" width="76" height="92" rx="38" fill="#FFFFFF" />
+        <rect className="brand-logo-bar brand-logo-bar-two" x="112" y="141" width="76" height="136" rx="38" fill="#FFFFFF" />
+        <rect className="brand-logo-bar brand-logo-bar-three" x="196" y="89" width="76" height="188" rx="38" fill="#FFFFFF" />
       </svg>
     );
   }
@@ -91,6 +91,29 @@ export function Logo({
       className={`brand-logo brand-logo-${variant} ${className}`}
       decoding="async"
     />
+  );
+}
+
+
+/**
+ * Number style A (approved 29 Dec 2026): Poppins Bold refined.
+ * Wraps £/% symbols at 62% and decimal fractions at 78% via .num-sym/.num-frac,
+ * preserving the exact text content of the supplied value.
+ */
+export function FormattedNumber({ value }: { value: string }) {
+  const parts = value.split(/(£|%|\.\d+)/g).filter(Boolean);
+  return (
+    <span className="num-display">
+      {parts.map((part, index) =>
+        part === "£" || part === "%" ? (
+          <span key={index} className="num-sym">{part}</span>
+        ) : /^\.\d+$/.test(part) ? (
+          <span key={index} className="num-frac">{part}</span>
+        ) : (
+          <span key={index}>{part}</span>
+        ),
+      )}
+    </span>
   );
 }
 
@@ -309,10 +332,10 @@ export function PageHero({ eyebrow, title, description, children, compact = fals
   return <section className="brand-editorial-hero hero-ambient relative overflow-hidden border-b border-border"><div className="ambient-orb ambient-orb-one" aria-hidden="true" /><div className="ambient-orb ambient-orb-two" aria-hidden="true" /><Logo variant="icon" decorative className="page-hero-logo-mark" /><div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-ink-deep/55 to-ink-deep" /><div className={`relative mx-auto max-w-7xl px-6 ${compact ? "py-16 md:py-20" : "py-20 md:py-28"}`}><p className="text-xs font-bold uppercase tracking-[0.2em] text-mint">{eyebrow}</p><h1 className="mt-5 max-w-5xl text-balance font-display text-4xl font-black leading-[1.02] tracking-tight text-ice sm:text-5xl md:text-7xl">{title}</h1><div className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">{description}</div>{children ? <div className="mt-9 flex flex-wrap gap-3">{children}</div> : null}</div></section>;
 }
 
-export function PrimaryButton({ href, children }: { href: string; children: ReactNode }) { return <a href={href} className="shine-button group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-mint px-6 py-3 font-bold text-ink-deep transition hover:bg-mint-soft">{children}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>; }
-export function SecondaryButton({ href, children }: { href: string; children: ReactNode }) { return <a href={href} className="outline-button inline-flex min-h-12 items-center justify-center rounded-full border border-border px-6 py-3 font-bold text-ice transition hover:border-mint hover:text-mint">{children}</a>; }
+export function PrimaryButton({ href, children }: { href: string; children: ReactNode }) { return <a href={href} className="shine-button group inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-mint px-8 py-4 font-bold text-ink-deep transition hover:bg-mint-soft">{children}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>; }
+export function SecondaryButton({ href, children }: { href: string; children: ReactNode }) { return <a href={href} className="outline-button inline-flex min-h-14 items-center justify-center rounded-full border border-border px-8 py-4 font-bold text-ice transition hover:border-mint hover:text-mint">{children}</a>; }
 export function SectionHeading({ eyebrow, title, description }: { eyebrow?: string; title: ReactNode; description?: ReactNode }) { return <div className="max-w-3xl">{eyebrow ? <p className="text-xs font-bold uppercase tracking-[0.18em] text-mint">{eyebrow}</p> : null}<h2 className="mt-3 text-balance font-display text-3xl font-black tracking-tight text-ice md:text-5xl">{title}</h2>{description ? <div className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">{description}</div> : null}</div>; }
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) { return <div className={`interactive-card rounded-2xl border border-border bg-ink p-6 ${className}`}>{children}</div>; }
+export function Card({ children, className = "" }: { children: ReactNode; className?: string }) { return <div className={`interactive-card rounded-[32px] border border-border bg-ink p-6 ${className}`}>{children}</div>; }
 export function CtaSection({ eyebrow = "Start with the diagnosis", title = "Find your studio’s next useful step.", description = "Use your studio figures to explore where there may be room to improve. Your free result is an estimate; it helps decide what to investigate next." }: { eyebrow?: string; title?: string; description?: string }) { return <section className="brand-dark relative overflow-hidden border-y border-border bg-ink"><div className="ambient-orb ambient-orb-one" aria-hidden="true" /><Logo variant="icon" decorative className="cta-logo-mark" /><div className="relative mx-auto max-w-5xl px-6 py-16 text-center md:py-24"><p className="text-xs font-bold uppercase tracking-[0.18em] text-mint">{eyebrow}</p><h2 className="mt-4 text-balance font-display text-4xl font-black text-ice md:text-6xl">{title}</h2><p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{description}</p><div className="mt-8 flex justify-center"><PrimaryButton href="/studio-growth-check">Run the free Studio Growth Check</PrimaryButton></div></div></section>; }
 export function RevenueLeakageMap() {
   const steps = [

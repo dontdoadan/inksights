@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { FormEvent, useRef, useState, type CSSProperties } from "react";
 
-import { PublicShell } from "@/components/public-site";
+import { FormattedNumber, PublicShell } from "@/components/public-site";
 import { trackWebsiteEvent } from "@/lib/website-events";
 
 const AUDIT_URL = "https://ukaxsqwnkoqbbsufpzga.supabase.co/functions/v1/revenue-audit-v1";
@@ -678,8 +678,8 @@ function RevenueAuditPage() {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-mint">Your Studio Growth Check</p>
               <h2 className="mt-3 text-balance font-display text-4xl font-black tracking-tight text-ice md:text-6xl">
                 Estimated opportunity:{" "}
-                <span className="hero-title-accent">
-                  {currency(result.estimate.annual_low)}–{currency(result.estimate.annual_high)}
+                <span className="hero-title-accent num-display">
+                  <FormattedNumber value={currency(result.estimate.annual_low)} />–<FormattedNumber value={currency(result.estimate.annual_high)} />
                 </span>{" "}
                 / year
               </h2>
@@ -701,8 +701,8 @@ function RevenueAuditPage() {
                       </span>
                     ) : null}
                   </p>
-                  <p className="mt-3 font-display text-2xl font-black text-mint">
-                    {currency(finding.annual_low)}–{currency(finding.annual_high)}
+                  <p className="num-display mt-3 font-display text-2xl font-black text-mint">
+                    <FormattedNumber value={currency(finding.annual_low)} />–<FormattedNumber value={currency(finding.annual_high)} />
                   </p>
                   <div
                     className="mt-4 h-2 overflow-hidden rounded-full bg-border/60"
