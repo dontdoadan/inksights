@@ -7,7 +7,7 @@
 - **Price:** £395 GBP founding place, no VAT added, collected in full at Stripe checkout to reserve the place. Five founding places at £395; the audit then continues at the £595 standard price. No subscription, success fee, ad spend or implementation is included.
 - **Scope:** one established UK tattoo studio at one location. Ideal for owners/decision-makers of studios with 3+ artists. Additional sites, divisions, or non-studio tattoo businesses require a separate written scope.
 - **Outcome:** an evidence-based answer to: *Which commercial constraint should this studio tackle first, why, and what should happen over the next 90 days?*
-- **Checkout:** https://buy.stripe.com/28E00ibGrf0ubNbavh93y06 (active founding-place Stripe Payment Link). Note: `src/lib/offer-data.ts` server-side `stripePriceId` still references the old price (`price_1UG09NCX6YhLOssgi93xsGnH`); the public CTA uses the Payment Link — reconcile the price ID separately.
+- **Checkout:** https://buy.stripe.com/28E00ibGrf0ubNbavh93y06 (active founding-place Stripe Payment Link). Note: `src/lib/offer-data.ts` server-side `stripePriceId` still references the old price (`price_1UG09NCX6YhLOssgi93xsGnH`); the public CTA uses the Payment Link — reconcile the price ID separately. **Public CTA is enquiry-only from 29 December 2026** ("Request a founding place" → contact) until the checkout/webhook/CRM/onboarding chain is proven end to end and Daniel approves re-enabling; this link is retained here for that re-enable (restore `checkoutUrl` in `src/lib/offer-data.ts` and set `checkoutEnabled: true`).
 - **Offer page:** https://getinksights.co.uk/offers/studio-intelligence-audit
 
 ## Included deliverables
@@ -57,5 +57,5 @@ All estimates, assumptions and benchmark limitations must be labelled; generic f
 - [ ] Live Stripe £395 founding-place payment link active (link swapped 27 December 2026 after the previous link was confirmed inactive; re-verify on merge).
 - [x] Stripe production webhook endpoint enabled for completed and async-paid checkout events (configuration check).
 - [ ] Complete a controlled paid live order and verify Stripe → Supabase order → HubSpot contact/deal → owner notification → intake email → report workflow.
-- [ ] Check that each public CTA points only to the paid link and the deliverables/timings on the live site match this specification.
+- [ ] Check that each public CTA matches the approved route (enquiry-only until Gate G4; paid link only after re-enable approval) and the deliverables/timings on the live site match this specification.
 - [ ] Confirm working-hours operator ownership, email delivery sender, and permitted data-collection process.

@@ -6,7 +6,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   .validator((data: { slug: string; email?: string; leadId?: string; auditId?: string }) => data)
   .handler(async ({ data }) => {
     const offer = getPublicOffer(data.slug);
-    if (!offer || !offer.stripePriceId || !offer.stripeMode) {
+    if (!offer || !offer.stripePriceId || !offer.stripeMode || offer.checkoutEnabled === false) {
       throw new Error("This offer is not available for checkout.");
     }
 
