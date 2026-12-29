@@ -148,8 +148,8 @@ function OfferPage() {
               "@type": "Offer",
               priceCurrency: "GBP",
               price: offer.structuredPrice,
-              availability: "https://schema.org/InStock",
-              url: offer.checkoutUrl || canonical,
+              availability: offer.checkoutEnabled === false ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock",
+              url: canonical,
             }
           : undefined,
       }, {
@@ -169,10 +169,10 @@ function OfferPage() {
       </nav>
 
       <PageHero eyebrow={offer.eyebrow} title={offer.name} description={offer.summary}>
-        {offer.stripePriceId ? <CheckoutButton offer={offer} leadId={search.lead_id} auditId={search.audit_id} /> : <PrimaryButton href={`/contact?topic=${offer.slug === "founding-studio-pilot" || offer.slug === "booking-retention-engine" || offer.slug === "revenue-audit" ? "other" : offer.slug}`}>Discuss this service</PrimaryButton>}
+        <OfferCta offer={offer} leadId={search.lead_id} auditId={search.audit_id} />
         <a href="/studio-growth-check" className="inline-flex min-h-12 items-center font-bold text-mint underline decoration-mint/40 underline-offset-4 transition hover:decoration-mint">Run the free Growth Check</a>
         {offer.slug === "studio-intelligence-audit" ? (
-          <p className="w-full text-sm font-semibold text-mint-soft">£395 founding place — five places, no VAT added, then £595.</p>
+          <p className="w-full text-sm font-semibold text-mint-soft">£395 founding place — five places, no VAT added, then £595. Founding places are confirmed by enquiry first — no payment is taken on this page.</p>
         ) : null}
       </PageHero>
 
@@ -193,7 +193,7 @@ function OfferPage() {
       )}
       {search.checkout === "cancelled" && (
         <div className="border-b border-amber-300/30 bg-amber-300/10 px-6 py-4 text-center text-sm font-medium text-amber-200">
-          Checkout was cancelled. No payment was taken. You can try again whenever you are ready.
+          Checkout was cancelled. No payment was taken. Founding places are confirmed by enquiry first — request a place and we will confirm the next step.
         </div>
       )}
 
@@ -228,7 +228,7 @@ function OfferPage() {
               </ul>
               {offer.slug === "studio-intelligence-audit" ? (
                 <p className="mt-5 rounded-2xl border border-mint/25 bg-mint/5 p-5 text-sm leading-relaxed text-muted-foreground">
-                  <strong className="text-ice">Delivery commitment:</strong> we email the intake request within one working day of payment. Your PDF report follows within five working days of complete intake; we offer a 45–60 minute remote findings session within five further working days. Implementation and monitoring are separate purchases.
+                  <strong className="text-ice">Delivery commitment:</strong> once your founding place is confirmed, we email the intake request. Written findings follow within five business days of complete data, then a 60-minute findings session. Implementation and monitoring are separate purchases.
                 </p>
               ) : null}
             </div>
@@ -300,16 +300,16 @@ function OfferPage() {
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
               {offer.slug === "studio-intelligence-audit"
-                ? "£395 founding place — five places, no VAT added, then £595. Secure one-time checkout, with no subscription or mandatory sales call. You receive an intake request within one working day of payment."
+                ? "£395 founding place — five places, no VAT added, then £595. Founding places are confirmed by enquiry first — no payment is taken on this page, and there is no subscription or mandatory sales call."
                 : offer.summary}
             </p>
           </Reveal>
           <div className="flex flex-wrap items-center gap-4">
-            {offer.stripePriceId ? <CheckoutButton offer={offer} leadId={search.lead_id} auditId={search.audit_id} /> : <PrimaryButton href={`/contact?topic=${offer.slug === "founding-studio-pilot" || offer.slug === "booking-retention-engine" || offer.slug === "revenue-audit" ? "other" : offer.slug}`}>Discuss this service</PrimaryButton>}
+            <OfferCta offer={offer} leadId={search.lead_id} auditId={search.audit_id} />
             <a href="/studio-growth-check" className="inline-flex min-h-12 items-center font-bold text-mint underline decoration-mint/40 underline-offset-4 transition hover:decoration-mint">Run the free Growth Check</a>
           </div>
           {offer.slug === "studio-intelligence-audit" ? (
-            <p className="text-xs text-muted-foreground">Please review the <a href="/terms" className="font-bold text-mint">terms</a> and <a href="/privacy" className="font-bold text-mint">privacy notice</a> before purchase.</p>
+            <p className="text-xs text-muted-foreground">Please review the <a href="/terms" className="font-bold text-mint">terms</a> and <a href="/privacy" className="font-bold text-mint">privacy notice</a> before confirming a founding place.</p>
           ) : null}
         </div>
       </section>
@@ -322,10 +322,32 @@ function OfferPage() {
             <p className="truncate text-xs font-semibold text-mint-soft sm:text-sm">{offer.slug === "studio-intelligence-audit" ? "£395 founding place — five places, no VAT added, then £595" : offer.price}</p>
           </div>
           <a href="/studio-growth-check" className="hidden min-h-11 items-center font-bold text-mint underline decoration-mint/40 underline-offset-4 hover:decoration-mint md:inline-flex">Run the free Growth Check</a>
-          {offer.stripePriceId ? <CheckoutButton offer={offer} leadId={search.lead_id} auditId={search.audit_id} /> : <PrimaryButton href={`/contact?topic=${offer.slug === "founding-studio-pilot" || offer.slug === "booking-retention-engine" || offer.slug === "revenue-audit" ? "other" : offer.slug}`}>Discuss this service</PrimaryButton>}
+          <OfferCta offer={offer} leadId={search.lead_id} auditId={search.audit_id} />
         </div>
       </div>
     </PublicShell>
+  );
+}
+
+function OfferCta({
+  offer,
+  leadId,
+  auditId,
+}: {
+  offer: { slug: string; name: string; checkoutUrl?: string; stripePriceId?: string; checkoutEnabled?: boolean };
+  leadId?: string;
+  auditId?: string;
+}) {
+  if (offer.stripePriceId && offer.checkoutEnabled !== false) {
+    return <CheckoutButton offer={offer} leadId={leadId} auditId={auditId} />;
+  }
+  if (offer.slug === "studio-intelligence-audit") {
+    return <PrimaryButton href="/contact?topic=studio-intelligence-audit">Request a founding place</PrimaryButton>;
+  }
+  return (
+    <PrimaryButton href={`/contact?topic=${offer.slug === "founding-studio-pilot" || offer.slug === "booking-retention-engine" || offer.slug === "revenue-audit" ? "other" : offer.slug}`}>
+      Discuss this service
+    </PrimaryButton>
   );
 }
 

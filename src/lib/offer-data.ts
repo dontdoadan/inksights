@@ -12,6 +12,9 @@ export type PublicOffer = {
   stripePriceId?: string;
   stripeMode?: "payment" | "subscription";
   checkoutUrl?: string;
+  // Set false to make an offer enquiry-only: no checkout CTA is rendered and
+  // createCheckoutSession refuses. Re-enable only once the payment chain is proven.
+  checkoutEnabled?: boolean;
   growthLevers: GrowthLever[];
   performancePricing: string;
   summary: string;
@@ -70,12 +73,16 @@ export const publicOffers: PublicOffer[] = [
     eyebrow: "Founding places — fixed-scope paid studio diagnosis",
     price: "£395 one-off (founding place)",
     structuredPrice: "395",
-    billing: "One founding place, £395, no VAT added. Paid now to reserve your place; no subscription",
+    billing: "One founding place, £395, no VAT added. Confirmed by enquiry first; no payment is taken on this page and there is no subscription",
     commercialStatus: "Five founding places at £395; the audit then continues at the £595 standard price",
     policyVersion: OFFER_POLICY_VERSION,
     stripePriceId: "price_1UG09NCX6YhLOssgi93xsGnH",
     stripeMode: "payment",
-    checkoutUrl: "https://buy.stripe.com/28E00ibGrf0ubNbavh93y06",
+    // Enquiry-only from 29 Dec 2026 until the checkout/webhook/CRM/onboarding
+    // chain is proven end to end (Gate G4). The active founding Payment Link is
+    // retained in docs/offers/studio-intelligence-audit-v1.md; to re-enable,
+    // restore checkoutUrl from there and set checkoutEnabled: true.
+    checkoutEnabled: false,
     growthLevers: ["clients", "transaction_value", "purchase_frequency"],
     performancePricing: "Fixed £395 founding-place fee, no VAT added; no performance percentage applies. Standard price £595 after the five founding places.",
     summary:
@@ -100,7 +107,7 @@ export const publicOffers: PublicOffer[] = [
       "60-minute remote findings session with questions and next-step recommendations",
     ],
     requirements: [
-      "£395 founding-place Stripe payment, no VAT added, paid now to reserve your place",
+      "Agreement to the £395 founding-place fee, no VAT added, confirmed by enquiry before any payment is taken",
       "One studio name, location, contact person and public website/booking/profile links",
       "Completed intake detailing your biggest business question and number of artists",
       "Available recent enquiry, booking and operating figures where known; missing figures are clearly labelled",
@@ -114,7 +121,7 @@ export const publicOffers: PublicOffer[] = [
       "Guaranteed rankings, enquiries, bookings, revenue or return on investment",
     ],
     process: [
-      { title: "Pay and receive intake", description: "Complete the secure £395 founding-place checkout to reserve your place. INKSIGHTS will email the short data request; estimates are fine and 'don't know' is a valid answer." },
+      { title: "Request a founding place", description: "Founding places are confirmed by enquiry first — no payment is taken on this page. Once your place is confirmed, INKSIGHTS will email the short data request; estimates are fine and 'don't know' is a valid answer." },
       { title: "Complete the studio brief", description: "Provide one location, your public links, business question and available figures. Your five-business-day delivery clock starts when the data is complete enough to analyse." },
       { title: "Receive your report", description: "Within five business days of complete data, receive written findings (PDF diagnosis, evidence and limitations, three prioritised opportunities and your 90-day plan)." },
       { title: "Review the findings", description: "We then hold a 60-minute remote findings session, then agree whether to act independently or explore separately scoped help." },
@@ -126,8 +133,8 @@ export const publicOffers: PublicOffer[] = [
       ["Is the audit suitable for multiple locations?", "The fixed £395 founding-place scope covers one studio at one location. After the five founding places, the audit continues at the £595 standard price. Multi-site groups, suppliers, manufacturers and event operators need a separately agreed scope."],
       ["What is the difference from the free Growth Check?", "The Growth Check is a preliminary estimate from the answers you provide. The paid audit investigates the studio's public visibility, competitive context and commercial journey and delivers a specific written diagnosis, prioritised plan and findings session."],
       ["Is implementation included?", "No. You receive the diagnosis and action plan. Any implementation or ongoing monitoring requires its own proposal and approval."],
-      ["Can I buy immediately, or must I book a sales call?", "You can buy directly through the secure £395 founding-place Stripe checkout, no VAT added, while founding places remain. There is no mandatory sales call before purchasing."],
-      ["What happens after I pay?", "Stripe confirms payment and your founding place is reserved. INKSIGHTS emails the short data request; written findings follow within five business days of complete data, then a 60-minute findings session."],
+      ["How do I secure a founding place?", "Request a founding place by enquiry. Founding places are confirmed by enquiry first — no payment is taken on this page. We confirm fit and availability, then agree the next step with you directly. There is no mandatory sales call."],
+      ["What happens once my place is confirmed?", "INKSIGHTS emails the short data request; written findings follow within five business days of complete data, then a 60-minute findings session."],
       ["Can INKSIGHTS guarantee results?", "No. The audit identifies evidence-supported priorities, not guaranteed increases in rankings, customers or revenue. We label assumptions and insufficient information openly."],
     ],
   },
