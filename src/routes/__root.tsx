@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   { property: "og:description", content: "Growth intelligence and diagnostics built specifically for UK tattoo studio owners." },
   { property: "og:type", content: "website" },
   { property: "og:site_name", content: "INKSIGHTS" },
-  { property: "og:image", content: "https://getinksights.co.uk/brand/wordmark.webp" },
+  { property: "og:image", content: "https://getinksights.co.uk/brand/og-logo.svg" },
   { name: "twitter:card", content: "summary_large_image" },
-  { name: "twitter:image", content: "https://getinksights.co.uk/brand/wordmark.webp" },
-], links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }, { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }, { rel: "stylesheet", href: appCss }, { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/poppins-400.woff2", crossOrigin: "anonymous" }, { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/poppins-700.woff2", crossOrigin: "anonymous" }] }), shellComponent: RootShell, component: RootComponent, notFoundComponent: NotFoundComponent, errorComponent: ErrorComponent });
+  { name: "twitter:image", content: "https://getinksights.co.uk/brand/og-logo.svg" },
+], links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }, { rel: "apple-touch-icon", href: "/apple-touch-icon.svg" }, { rel: "stylesheet", href: appCss }, { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/poppins-400.woff2", crossOrigin: "anonymous" }, { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/poppins-700.woff2", crossOrigin: "anonymous" }] }), shellComponent: RootShell, component: RootComponent, notFoundComponent: NotFoundComponent, errorComponent: ErrorComponent });
 function RootShell({ children }: { children: ReactNode }) {
   const googleConsentBootstrap = `
     window.dataLayer = window.dataLayer || [];

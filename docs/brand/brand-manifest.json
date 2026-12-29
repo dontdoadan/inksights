@@ -60,7 +60,8 @@
       "deepTeal": "#00B3A6",
       "coolGrey": "#94A3B8",
       "border": "#344957",
-      "light": "#F8FAFC"
+      "light": "#F8FAFC",
+      "inksightsNavy": "#0D213C"
     },
     "light": {
       "background": "#FFFFFF",
@@ -134,5 +135,16 @@
       "major reusable component language",
       "core interaction or motion grammar"
     ]
+  },
+  "logo": {
+    "style": "monochrome single-colour bold slightly-rounded bars and wordmark",
+    "approved": "2026-12-29",
+    "navy": "#0D213C",
+    "onDark": "#FFFFFF",
+    "iconToWordmarkGapUnits": 36,
+    "avatarInsetPercent": 22,
+    "clearSpace": "one bar width",
+    "mintInLogo": false,
+    "gradientInLogo": false
   }
 }
