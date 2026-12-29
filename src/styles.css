@@ -690,7 +690,7 @@
   .shine-button::before { display: none; }
 }
 
-/* Official INKSIGHTS logo system v3. */
+/* Official INKSIGHTS monochrome logo system (approved 29 Dec 2026). */
 .brand-logo {
   display: block;
   height: auto;
@@ -708,7 +708,6 @@
   z-index: 0;
   width: clamp(5rem, 10vw, 9rem);
   opacity: 0.1;
-  filter: drop-shadow(0 0 28px color-mix(in oklab, #35E6D4 24%, transparent));
   pointer-events: none;
 }
 .cta-logo-mark {
@@ -979,7 +978,6 @@ h3 { line-height: 1.25; }
 /* Official three-bar activation. */
 .brand-logo-motion-mark {
   overflow: visible;
-  filter: drop-shadow(0 0 16px color-mix(in oklab, #35E6D4 16%, transparent));
 }
 .brand-logo-motion-mark .brand-logo-bar {
   transform-box: fill-box;

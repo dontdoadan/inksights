@@ -1,5 +1,13 @@
 # INKSIGHTS Brand Source-of-Truth Changelog
 
+## 2026-12-29 — Monochrome logo approved as active brand style
+
+Status: ACTIVE
+
+- Daniel Hughes approved the navy `#0D213C` single-colour bold slightly-rounded logo (Gap 36 spacing, 22% avatar inset, one-bar-width clear space) as the website branding.
+- White version on dark surfaces, navy on light; mint `#00E5D1` is a UI accent only, never in the logo; teal gradient logo retired from the website.
+- Copy, offers, prices, CTA destinations, checkout links, analytics and forms unchanged.
+
 ## 2026-09-23 — Production website promoted to visual authority
 
 Status: ACTIVE

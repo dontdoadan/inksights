@@ -73,16 +73,9 @@ export function Logo({
         aria-hidden={decorative ? true : undefined}
         className={`brand-logo brand-logo-icon brand-logo-motion-mark ${className}`}
       >
-        <defs>
-          <linearGradient id="inksights-logo-gradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#7CFFF1" />
-            <stop offset="55%" stopColor="#35E6D4" />
-            <stop offset="100%" stopColor="#0A7076" />
-          </linearGradient>
-        </defs>
-        <rect className="brand-logo-bar brand-logo-bar-one" x="32" y="170" width="58" height="94" rx="29" fill="url(#inksights-logo-gradient)" />
-        <rect className="brand-logo-bar brand-logo-bar-two" x="121" y="132" width="58" height="132" rx="29" fill="url(#inksights-logo-gradient)" />
-        <rect className="brand-logo-bar brand-logo-bar-three" x="210" y="72" width="58" height="192" rx="29" fill="url(#inksights-logo-gradient)" />
+        <rect className="brand-logo-bar brand-logo-bar-one" x="48" y="185" width="60" height="92" rx="18" fill="#FFFFFF" />
+        <rect className="brand-logo-bar brand-logo-bar-two" x="120" y="141" width="60" height="136" rx="18" fill="#FFFFFF" />
+        <rect className="brand-logo-bar brand-logo-bar-three" x="192" y="89" width="60" height="188" rx="18" fill="#FFFFFF" />
       </svg>
     );
   }
