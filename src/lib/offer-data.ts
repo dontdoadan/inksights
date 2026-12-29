@@ -76,7 +76,7 @@ export const publicOffers: PublicOffer[] = [
     billing: "One founding place, £395, no VAT added. Confirmed by enquiry first; no payment is taken on this page and there is no subscription",
     commercialStatus: "Five founding places at £395; the audit then continues at the £595 standard price",
     policyVersion: OFFER_POLICY_VERSION,
-    stripePriceId: "price_1UG09NCX6YhLOssgi93xsGnH",
+    // Canonical checkout is the Stripe Payment Link; do not reuse the old inactive price reference.
     stripeMode: "payment",
     // Enquiry-only from 29 Dec 2026 until the checkout/webhook/CRM/onboarding
     // chain is proven end to end (Gate G4). The active founding Payment Link is
