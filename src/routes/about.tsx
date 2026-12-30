@@ -228,9 +228,9 @@ function AboutPage() {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-mint">The founder</p>
               <h3 className="mt-3 font-display text-3xl font-black text-ice">Daniel Hughes</h3>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                Daniel is a tattoo artist who has worked in studios and run his own. He spent two
-                years at Tales of Inkspiration and a year at Unit Two, then opened his own studio in
-                Sutton for a year — so the diary pressure, deposit conversations and quiet weeks
+                Daniel is a tattoo artist who has worked in studios and run his own. He spent
+                several years working in established tattoo studios, including a year running his
+                own studio — so the diary pressure, deposit conversations and quiet weeks
                 INKSIGHTS diagnoses are problems he has sat inside, not just studied.
               </p>
               <p className="mt-4 leading-relaxed text-muted-foreground">
@@ -238,11 +238,10 @@ function AboutPage() {
                 can be shown now; client outcomes are published only when they are measured,
                 permitted and credible.
               </p>
-              <dl className="mt-7 grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
+              <dl className="mt-7 grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
                 {[
-                  ["2 years", "Tales of Inkspiration"],
-                  ["1 year", "Unit Two"],
-                  ["1 year", "Own studio, Sutton"],
+                  ["3 years", "In established studios"],
+                  ["1 year", "Running his own studio"],
                 ].map(([value, label]) => (
                   <div key={label}>
                     <dt className="sr-only">{label}</dt>
