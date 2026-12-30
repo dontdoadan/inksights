@@ -81,10 +81,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   { property: "og:description", content: "Growth intelligence and diagnostics built specifically for UK tattoo studio owners." },
   { property: "og:type", content: "website" },
   { property: "og:site_name", content: "INKSIGHTS" },
+  { property: "og:image", content: "https://getinksights.co.uk/brand/og-logo.png" },
+  { property: "og:image:type", content: "image/png" },
+  { property: "og:image:width", content: "1200" },
+  { property: "og:image:height", content: "630" },
+  { property: "og:image:alt", content: "INKSIGHTS" },
   { property: "og:image", content: "https://getinksights.co.uk/brand/og-logo.svg" },
   { name: "twitter:card", content: "summary_large_image" },
-  { name: "twitter:image", content: "https://getinksights.co.uk/brand/og-logo.svg" },
-], links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }, { rel: "apple-touch-icon", href: "/apple-touch-icon.svg" }, { rel: "stylesheet", href: appCss }, { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/poppins-400.woff2", crossOrigin: "anonymous" }, { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/poppins-700.woff2", crossOrigin: "anonymous" }] }), shellComponent: RootShell, component: RootComponent, notFoundComponent: NotFoundComponent, errorComponent: ErrorComponent });
+  { name: "twitter:image", content: "https://getinksights.co.uk/brand/og-logo.png" },
+], links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }, { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" }, { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16.png" }, { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon-192.png" }, { rel: "icon", type: "image/png", sizes: "512x512", href: "/icon-512.png" }, { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" }, { rel: "stylesheet", href: appCss }, { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/poppins-400.woff2", crossOrigin: "anonymous" }, { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/poppins-700.woff2", crossOrigin: "anonymous" }] }), shellComponent: RootShell, component: RootComponent, notFoundComponent: NotFoundComponent, errorComponent: ErrorComponent });
 function RootShell({ children }: { children: ReactNode }) {
   const googleConsentBootstrap = `
     window.dataLayer = window.dataLayer || [];
