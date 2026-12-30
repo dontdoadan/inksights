@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { FormEvent, useRef, useState, type CSSProperties } from "react";
 
 import { FormattedNumber, PublicShell } from "@/components/public-site";
+import { ResourceBreadcrumb } from "@/components/resource-templates";
 import { trackWebsiteEvent } from "@/lib/website-events";
 
 const AUDIT_URL = "https://ukaxsqwnkoqbbsufpzga.supabase.co/functions/v1/revenue-audit-v1";
@@ -240,6 +241,7 @@ function RevenueAuditPage() {
 
   return (
     <PublicShell>
+      <ResourceBreadcrumb kind="tool" title="Free Studio Growth Check" />
       <section className="brand-dark cinematic-hero hero-ambient relative overflow-hidden border-b border-border">
         <div className="ambient-orb ambient-orb-one" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-ink-deep/30 to-ink-deep" />

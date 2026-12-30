@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BarChart3, Database, FileDown, ShieldCheck } from "lucide-react";
-import { JsonLd, PageHero, PublicShell, SectionHeading } from "@/components/public-site";
+import { CtaSection, JsonLd, PageHero, PublicShell, SectionHeading } from "@/components/public-site";
+import { GuideContentsRail, GuideKeyTakeaways, RelatedResources, ResourceBreadcrumb } from "@/components/resource-templates";
 
 const CANONICAL_URL = "https://getinksights.co.uk/research/greater-london-tattoo-pricing-2026";
 const CSV_URL = "https://getinksights.co.uk/research/greater-london-tattoo-pricing-2026.csv";
@@ -104,7 +105,9 @@ function ResearchPage() {
     <PublicShell>
       <JsonLd data={[datasetJsonLd, articleJsonLd]} />
 
+      <ResourceBreadcrumb kind="guide" title="Greater London Tattoo Pricing & Booking Policy Snapshot 2026" />
       <PageHero
+        compact
         eyebrow="INKSIGHTS Research · Published 21 October 2026"
         title={<>Greater London Tattoo Pricing & Booking Policy Snapshot 2026</>}
         description={
@@ -136,7 +139,32 @@ function ResearchPage() {
         </div>
       </section>
 
-      <section>
+      <section className="border-b border-border bg-ink-deep">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
+          <aside>
+            <GuideContentsRail
+              items={[
+                { id: "what-the-sample-says", title: "What the sample says" },
+                { id: "policy-signals", title: "Policy signals" },
+                { id: "method-and-limitations", title: "Method and limitations" },
+                { id: "selected-primary-sources", title: "Selected primary sources" },
+              ]}
+              updatedLabel="21 October 2026"
+            />
+          </aside>
+          <div className="min-w-0">
+            <GuideKeyTakeaways
+              items={[
+                "Published tattoo pricing varies materially even within one London market — the spread and the mix of pricing models are the finding, not a single correct price.",
+                "The strongest commercial implication is transparency rather than price alone.",
+                "This is a pilot public-pricing snapshot, not a national pricing index, and it makes no causal claims about bookings, revenue or retention.",
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="what-the-sample-says" className="scroll-mt-28">
         <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="What the sample says"
@@ -176,7 +204,7 @@ function ResearchPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-ink">
+      <section id="policy-signals" className="scroll-mt-28 border-y border-border bg-ink">
         <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Policy signals"
@@ -195,7 +223,7 @@ function ResearchPage() {
         </div>
       </section>
 
-      <section>
+      <section id="method-and-limitations" className="scroll-mt-28">
         <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Method and limitations"
@@ -224,7 +252,7 @@ function ResearchPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-ink">
+      <section id="selected-primary-sources" className="scroll-mt-28 border-y border-border bg-ink">
         <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Selected primary sources"
@@ -264,6 +292,18 @@ function ResearchPage() {
           </div>
         </div>
       </section>
+      <RelatedResources
+        items={[
+          { href: "/pricing-benchmark", label: "Tattoo Studio Pricing Benchmark", description: "Compare your own rates with UK reference bands alongside booking lead time.", kind: "Tool" },
+          { href: "/research-methodology", label: "Research methodology", description: "Evidence labels, provenance rules and correction standards behind this snapshot.", kind: "Guide" },
+          { href: "/tattoo-studio-revenue", label: "Tattoo studio revenue", description: "How pricing sits inside client volume, transaction value, frequency and capacity.", kind: "Guide" },
+        ]}
+      />
+      <CtaSection
+        eyebrow="Your studio, measured"
+        title="See where your studio sits before changing a price."
+        description="The free Studio Growth Check places pricing alongside capacity, enquiries, cancellations and repeat clients. Its result is a modelled estimate — a starting point for investigation, not verified lost income."
+      />
     </PublicShell>
   );
 }

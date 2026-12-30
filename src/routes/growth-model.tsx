@@ -19,6 +19,7 @@ import {
   SecondaryButton,
   SectionHeading,
 } from "@/components/public-site";
+import { RelatedResources, ResourceBreadcrumb, ToolFactBar, ToolInterpretation, ToolNextSteps } from "@/components/resource-templates";
 
 const CANONICAL_URL = "https://getinksights.co.uk/growth-model";
 const POLICY_VERSION = "2026-07-28";
@@ -125,7 +126,9 @@ function GrowthModel() {
         }}
       />
 
+      <ResourceBreadcrumb kind="tool" title="Tattoo Studio Revenue Growth Model" />
       <PageHero
+        compact
         eyebrow="Tattoo studio commercial model"
         title={<>Model growth through three measurable revenue levers.</>}
         description={
@@ -137,44 +140,15 @@ function GrowthModel() {
         <PrimaryButton href="/studio-growth-check">Run the free Studio Growth Check</PrimaryButton>
         <SecondaryButton href="/offers/founding-studio-pilot">Review the implementation package</SecondaryButton>
       </PageHero>
-
-      <section className="border-b border-border bg-ink">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-          <SectionHeading
-            eyebrow="Three ways to grow"
-            title="Each lever can compound the others — but only within real studio capacity."
-            description="A studio does not need one dramatic breakthrough. Several controlled improvements can compound into a meaningful commercial change, provided the diary and delivery capacity can absorb it."
-          />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {levers.map((lever) => {
-              const Icon = lever.icon;
-              return (
-                <Card key={lever.label} className="h-full bg-ink-deep p-7">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-mint/10 text-mint">
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-mint">{lever.label}</span>
-                  </div>
-                  <h2 className="mt-7 font-display text-2xl font-black text-ice">{lever.title}</h2>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{lever.description}</p>
-                  <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-                    {lever.examples.map((example) => (
-                      <li key={example} className="flex gap-2">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
-                        {example}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <ToolFactBar
+        does="Models revenue as clients × average transaction value × purchase frequency, baseline against an improved position."
+        who="Studio owners testing which growth lever is worth pursuing first."
+        time="About 2 minutes — adjust six figures and read the modelled uplift."
+        evidence="Modelled scenario — illustrations, not a forecast or guarantee."
+      />
 
       <section>
-        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-20">
           <SectionHeading
             eyebrow="Interactive model"
             title="See how modest changes compound."
@@ -242,6 +216,41 @@ function GrowthModel() {
         </div>
       </section>
 
+      <section className="border-b border-border bg-ink">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 md:py-20">
+          <SectionHeading
+            eyebrow="Three ways to grow"
+            title="Each lever can compound the others — but only within real studio capacity."
+            description="A studio does not need one dramatic breakthrough. Several controlled improvements can compound into a meaningful commercial change, provided the diary and delivery capacity can absorb it."
+          />
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {levers.map((lever) => {
+              const Icon = lever.icon;
+              return (
+                <Card key={lever.label} className="h-full bg-ink-deep p-7">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-mint/10 text-mint">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-mint">{lever.label}</span>
+                  </div>
+                  <h2 className="mt-7 font-display text-2xl font-black text-ice">{lever.title}</h2>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{lever.description}</p>
+                  <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
+                    {lever.examples.map((example) => (
+                      <li key={example} className="flex gap-2">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                        {example}
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-border bg-ink">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
           <SectionHeading
@@ -295,6 +304,27 @@ function GrowthModel() {
           <p className="mt-6 text-xs text-muted-foreground">Commercial policy version {POLICY_VERSION}. Calculators provide educational illustrations only.</p>
         </div>
       </section>
+
+      <ToolInterpretation
+        howToRead={[
+          "The uplift is arithmetic on your inputs: small changes compound because the three levers multiply, not add.",
+          "Check the improved position against real diary capacity — clients the studio cannot seat are not revenue.",
+          "The illustrative fee line only shows how a verified-uplift arrangement could be structured; it is not a quote.",
+        ]}
+        assumptions={[
+          "Figures are illustrations, not a forecast or guarantee; inputs, constraints and measured outcomes still have to be verified.",
+          "INKSIGHTS has no default public performance-fee percentage — any fee needs a written baseline, attribution rules and measurement window.",
+          "The model does not include costs, tax or artist splits, so modelled uplift is not profit.",
+        ]}
+      />
+      <RelatedResources
+        items={[
+          { href: "/pricing-benchmark", label: "Tattoo Studio Pricing Benchmark", description: "Compare your rates with UK reference bands alongside booking lead time.", kind: "Tool" },
+          { href: "/tattoo-studio-revenue", label: "Tattoo studio revenue", description: "Why the revenue total becomes explainable once it is broken into levers and leakage.", kind: "Guide" },
+          { href: "/tattoo-studio-client-retention", label: "Tattoo client retention", description: "The systems that turn one session into repeat purchase frequency.", kind: "Guide" },
+        ]}
+      />
+      <ToolNextSteps />
     </PublicShell>
   );
 }

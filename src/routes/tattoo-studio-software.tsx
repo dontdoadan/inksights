@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, ExternalLink, Workflow } from "lucide-react";
 import { CtaSection, JsonLd, PageHero, PublicShell, SectionHeading } from "@/components/public-site";
+import { GuideContentsRail, GuideKeyTakeaways, RelatedResources, ResourceBreadcrumb } from "@/components/resource-templates";
 
 const CANONICAL_URL = "https://getinksights.co.uk/tattoo-studio-software";
 
@@ -54,22 +55,45 @@ function TattooStudioSoftwarePage() {
         dateModified: "2026-10-19",
         publisher: { "@type": "Organization", name: "INKSIGHTS" },
       }} />
+      <ResourceBreadcrumb kind="guide" title="Tattoo Studio Software Comparison" />
       <PageHero
+        compact
         eyebrow="Independent workflow guide · Last verified 19 October 2026"
         title={<>Tattoo studio software should fit the way tattoo work is actually sold.</>}
         description={<>The correct platform is not necessarily the one with the longest feature list. It is the one that reliably moves a custom request from enquiry to approval, deposit, consent, appointment, post-session follow-up and repeat booking with the least duplicate administration.</>}
       />
 
       <section className="border-b border-border bg-ink">
-        <div className="mx-auto max-w-5xl px-6 py-8">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
+          <aside>
+            <GuideContentsRail
+              items={[
+                { id: "evaluation-framework", title: "Evaluation framework" },
+                { id: "platform-comparison", title: "Platform comparison" },
+                { id: "choosing-a-platform", title: "Choosing a platform" },
+              ]}
+              updatedLabel="19 October 2026"
+            />
+          </aside>
+          <div className="min-w-0">
+            <GuideKeyTakeaways
+              items={[
+                "The correct platform reliably moves a custom request from enquiry to approval, deposit, consent, appointment, follow-up and repeat booking with the least duplicate administration.",
+                "Compare publicly presented workflow positioning, then verify current vendor documentation and run a representative workflow test before purchasing.",
+                "Product functionality, pricing and terms change — check UK payment support, reporting depth, data export and multi-artist controls for your studio.",
+              ]}
+            />
+          </div>
+        </div>
+        <div className="mx-auto max-w-5xl px-6 pb-8">
           <p className="rounded-2xl border border-mint/30 bg-mint/5 p-5 text-sm leading-relaxed text-muted-foreground">
             <strong className="text-ice">Methodology:</strong> this guide compares publicly presented workflow positioning. Product functionality, pricing and terms change. Verify current vendor documentation and run a representative workflow test before purchasing.
           </p>
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+      <section id="evaluation-framework" className="scroll-mt-28">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 md:py-20">
           <SectionHeading eyebrow="Evaluation framework" title="Test the complete workflow, not isolated features." />
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {evaluationAreas.map(([title, body]) => (
@@ -83,8 +107,8 @@ function TattooStudioSoftwarePage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-ink">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+      <section id="platform-comparison" className="scroll-mt-28 border-y border-border bg-ink">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 md:py-20">
           <SectionHeading eyebrow="Platform comparison" title="Where each option currently appears strongest." />
           <div className="mt-10 overflow-x-auto rounded-2xl border border-border">
             <table className="min-w-[1050px] w-full border-collapse text-left">
@@ -106,8 +130,8 @@ function TattooStudioSoftwarePage() {
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-20 lg:grid-cols-2 md:py-28">
+      <section id="choosing-a-platform" className="scroll-mt-28">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-6 lg:grid-cols-2 md:py-20">
           <Choice title="Choose a tattoo-specific platform when…" items={[
             "Custom requests require approval before scheduling.",
             "Reference images, placement and project notes are central to the sale.",
@@ -123,6 +147,13 @@ function TattooStudioSoftwarePage() {
         </div>
       </section>
 
+      <RelatedResources
+        items={[
+          { href: "/tattoo-studio-booking", label: "Tattoo studio booking", description: "Define the workflow requirements before comparing platforms against them.", kind: "Guide" },
+          { href: "/tattoo-studio-client-retention", label: "Tattoo client retention", description: "Repeat booking, reactivation and referrals after the session ends.", kind: "Guide" },
+          { href: "/tattoo-studio-management", label: "Tattoo studio management", description: "A controllable operating system across enquiries, bookings, capacity and revenue.", kind: "Guide" },
+        ]}
+      />
       <CtaSection
         eyebrow="Before migration"
         title="Map the current workflow before moving client data."
