@@ -5,6 +5,8 @@ export type WebsiteEventName =
   | "cta_clicked"
   | "diagnostic_started"
   | "diagnostic_completed"
+  | "diagnostic_step"
+  | "diagnostic_result_viewed"
   | "contact_started"
   | "contact_submitted"
   | "checkout_started"

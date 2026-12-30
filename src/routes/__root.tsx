@@ -175,5 +175,35 @@ function RootComponent() {
     trackWebsiteEvent("page_view");
   }, [pathname]);
 
+  // Consent-gated CTA measurement via the existing website-events mechanism.
+  // Only bounded route/CTA tags are recorded: no form contents or personal data.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor || anchor.dataset.analyticsSkip !== undefined) return;
+      let url: URL;
+      try { url = new URL(anchor.href, window.location.origin); } catch { return; }
+      if (url.origin !== window.location.origin) return;
+      const path = url.pathname;
+      let cta: string | null = null;
+      const properties: Record<string, string> = {};
+      if (path === "/studio-growth-check") cta = "growth_check";
+      else if (path === "/contact" && url.searchParams.get("topic") === "studio-intelligence-audit") cta = "audit_enquiry";
+      else if (path === "/contact") {
+        cta = "contact";
+        const topic = url.searchParams.get("topic");
+        if (topic && /^[a-z0-9-]{1,60}$/.test(topic)) properties.topic = topic;
+      }
+      else if (path.startsWith("/offers/")) { cta = "offer_page"; properties.offer = path.slice("/offers/".length); }
+      else if (path === "/offers") cta = "services";
+      else if (path === "/industry") cta = "industry_partners";
+      if (!cta) return;
+      trackWebsiteEvent("cta_clicked", { cta, ...properties });
+    };
+    document.addEventListener("click", onClick, { capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, []);
+
   return <QueryClientProvider client={queryClient}><Outlet /></QueryClientProvider>;
 }
