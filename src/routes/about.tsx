@@ -251,10 +251,10 @@ function AboutPage() {
                 ))}
               </dl>
               <a
-                href="/contact?topic=partnership"
+                href="/industry"
                 className="mt-7 inline-flex min-h-12 items-center gap-2 font-bold text-mint transition hover:text-mint-soft"
               >
-                Talk to Daniel <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Industry partnerships <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </article>
           </Reveal>

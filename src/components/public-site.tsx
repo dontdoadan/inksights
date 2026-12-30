@@ -38,6 +38,7 @@ const secondaryGroups = [
       ["/case-studies", "Proof library"],
       ["/research-methodology", "Research methodology"],
       ["/press", "Press & research"],
+      ["/industry", "Industry partners"],
       ["/support", "Customer support"],
       ["/auth", "Sign in"],
     ],
@@ -251,6 +252,7 @@ export function SiteFooter() {
       title: "Company",
       links: [
         ["/about", "About INKSIGHTS"],
+        ["/industry", "Industry partners"],
         ["/contact", "Contact"],
         ["/support", "Customer support"],
         ["/press", "Press & research"],

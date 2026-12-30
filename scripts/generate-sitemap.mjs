@@ -4,6 +4,7 @@ const domain = "https://getinksights.co.uk";
 
 const lastmodByRoute = {
   "/press": "2026-10-21",
+  "/industry": "2026-12-30",
   "/research/greater-london-tattoo-pricing-2026": "2026-10-21",
   "/offers/primary-constraint-programme": "2026-10-20",
   "/offers": "2026-10-20",
@@ -61,6 +62,7 @@ const routes = [
   "/case-studies",
   "/about",
   "/press",
+  "/industry",
   "/research-methodology",
   "/support",
   "/contact",
