@@ -18,6 +18,7 @@ import {
   SecondaryButton,
   SectionHeading,
 } from "@/components/public-site";
+import { Reveal } from "@/components/interactive-home";
 
 const CANONICAL_URL = "https://getinksights.co.uk/support";
 
@@ -100,7 +101,7 @@ function SupportPage() {
       </PageHero>
 
       <section className="border-b border-border bg-ink-deep">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Start here"
             title="What do you need help with?"
@@ -114,7 +115,7 @@ function SupportPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Include your studio name, service or written scope, the relevant page or workflow, what happened and the outcome you need.
               </p>
-              <a href="/contact" className="mt-5 inline-block text-sm font-bold text-mint hover:text-mint-soft">Open the support form</a>
+              <a href="/contact?topic=existing-client-support" className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-mint hover:text-mint-soft">Open the support form</a>
             </Card>
 
             <Card>
@@ -123,7 +124,7 @@ function SupportPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Include the studio name, billing email, offer name, invoice or receipt reference if available, and the transaction or renewal you are asking about.
               </p>
-              <a href="/contact" className="mt-5 inline-block text-sm font-bold text-mint hover:text-mint-soft">Ask about billing</a>
+              <a href="/contact?topic=billing-cancellation" className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-mint hover:text-mint-soft">Ask about billing</a>
             </Card>
 
             <Card>
@@ -132,7 +133,7 @@ function SupportPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Send the page URL, device and browser, the steps that caused the issue, what you expected to happen and a screenshot where useful.
               </p>
-              <a href="/contact" className="mt-5 inline-block text-sm font-bold text-mint hover:text-mint-soft">Report a technical issue</a>
+              <a href="/contact?topic=website-support" className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-mint hover:text-mint-soft">Report a technical issue</a>
             </Card>
 
             <Card>
@@ -141,14 +142,22 @@ function SupportPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Use the secure contact form for access, correction, deletion, restriction, objection, portability or consent questions where those rights apply.
               </p>
-              <a href="/privacy" className="mt-5 inline-block text-sm font-bold text-mint hover:text-mint-soft">Read the Privacy Notice</a>
+              <a href="/contact?topic=privacy-data-request" className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-mint hover:text-mint-soft">Make a privacy request</a>
+              <a href="/privacy" className="mt-1 flex min-h-11 items-center text-sm font-bold text-mint hover:text-mint-soft">Read the Privacy Notice</a>
             </Card>
           </div>
+          <Reveal><div className="glow-card mt-6 flex flex-col gap-4 rounded-[32px] border border-border bg-ink p-8 md:flex-row md:items-center md:justify-between">
+            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground"><strong className="text-ice">Not a client yet?</strong> New studio enquiries start with the free Growth Check. Suppliers, software providers, educators and events should use the partnership topic so studio support stays clear.</p>
+            <div className="flex flex-wrap gap-3">
+              <a href="/studio-growth-check" className="inline-flex min-h-12 items-center rounded-full bg-mint px-6 font-bold text-ink-deep transition hover:bg-mint-soft">Run the free Growth Check</a>
+              <a href="/contact?topic=partnership" className="inline-flex min-h-12 items-center rounded-full border border-border px-6 font-bold text-ice transition hover:border-mint hover:text-mint">Partnership enquiry</a>
+            </div>
+          </div></Reveal>
         </div>
       </section>
 
       <section className="border-b border-border bg-ink">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Current service terms"
             title="Support rules for active INKSIGHTS offers."
@@ -203,7 +212,7 @@ function SupportPage() {
       </section>
 
       <section className="border-b border-border bg-ink-deep">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 py-16 lg:grid-cols-2 md:py-24">
           <div>
             <SectionHeading eyebrow="Cancellations and refunds" title="What the current policy says." />
             <div className="mt-7 space-y-4 text-sm leading-relaxed text-muted-foreground">
@@ -220,7 +229,7 @@ function SupportPage() {
             <a href="/terms" className="mt-6 inline-block text-sm font-bold text-mint hover:text-mint-soft">Read the full terms</a>
           </div>
 
-          <div className="rounded-3xl border border-amber-300/30 bg-amber-300/10 p-7 md:p-9">
+          <div className="rounded-[32px] border border-amber-300/30 bg-amber-300/10 p-8 md:p-9">
             <AlertTriangle className="h-8 w-8 text-amber-200" />
             <h2 className="mt-5 font-display text-2xl font-black text-ice">Keep sensitive information out of support messages.</h2>
             <p className="mt-4 text-sm leading-relaxed text-amber-300">
@@ -231,12 +240,12 @@ function SupportPage() {
       </section>
 
       <section className="border-b border-border bg-ink">
-        <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 py-16 md:py-24">
           <SectionHeading eyebrow="Frequently asked questions" title="Common support questions." />
-          <div className="mt-9 divide-y divide-border rounded-2xl border border-border bg-ink-deep px-5 md:px-7">
+          <div className="mt-9 divide-y divide-border rounded-[32px] border border-border bg-ink-deep px-5 md:px-7">
             {faq.map((item) => (
               <details key={item.question} className="group py-5">
-                <summary className="cursor-pointer list-none pr-8 font-bold text-ice marker:hidden">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center pr-8 font-bold text-ice marker:hidden">
                   {item.question}
                 </summary>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
@@ -247,7 +256,7 @@ function SupportPage() {
       </section>
 
       <section className="bg-ink-deep">
-        <div className="mx-auto max-w-5xl px-6 py-16 text-center md:py-24">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 py-16 text-center md:py-24">
           <Mail className="mx-auto h-8 w-8 text-mint" />
           <h2 className="mt-5 font-display text-4xl font-black text-ice md:text-5xl">Still need help?</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted-foreground">

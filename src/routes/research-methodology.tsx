@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, Database, FileCheck2, Scale, ShieldCheck, Workflow } from "lucide-react";
-import { JsonLd, PageHero, PublicShell, SectionHeading } from "@/components/public-site";
+import { CtaSection, JsonLd, PageHero, PublicShell, SectionHeading } from "@/components/public-site";
+import { Reveal } from "@/components/interactive-home";
 
 const CANONICAL_URL = "https://getinksights.co.uk/research-methodology";
 const UPDATED = "2026-10-20";
@@ -118,15 +119,23 @@ function ResearchMethodologyPage() {
       />
 
       <nav aria-label="Breadcrumb" className="border-b border-border bg-ink-deep">
-        <ol className="mx-auto flex max-w-5xl items-center gap-2 px-6 py-4 text-sm text-muted-foreground">
+        <ol className="mx-auto flex max-w-5xl items-center gap-2 px-5 sm:px-6 py-4 text-sm text-muted-foreground">
           <li><a href="/about" className="font-semibold transition hover:text-mint">About INKSIGHTS</a></li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-ice">Research methodology</li>
         </ol>
       </nav>
 
-      <section>
-        <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+      <nav aria-label="Contents" className="border-b border-border bg-ink-deep">
+        <div className="mx-auto flex max-w-5xl flex-wrap gap-2 px-5 sm:px-6 py-5 sm:px-6">
+          {[["#core-method", "The core method"], ["#evidence-labels", "Evidence labels"], ["#source-hierarchy", "Source hierarchy"], ["#benchmark-standard", "Benchmark standard"], ["#case-study-standard", "Case-study standard"], ["#corrections", "Corrections and updates"]].map(([href, label]) => (
+            <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-semibold text-muted-foreground transition hover:border-mint hover:text-mint">{label}</a>
+          ))}
+        </div>
+      </nav>
+
+      <section id="core-method" className="scroll-mt-28">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="The core method"
             title="Evidence first. Diagnosis second. Intervention last."
@@ -147,14 +156,14 @@ function ResearchMethodologyPage() {
               "Attribution",
               "Learning",
             ].map((item, index) => (
-              <div key={item} className="rounded-2xl border border-border bg-ink p-5">
+              <div key={item} className="rounded-[32px] border border-border bg-ink p-5">
                 <div className="font-mono text-xs text-mint">{String(index + 1).padStart(2, "0")}</div>
                 <div className="mt-2 font-display text-lg font-black text-ice">{item}</div>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 rounded-2xl border border-mint/25 bg-mint/5 p-6 text-sm leading-relaxed text-muted-foreground">
+          <div className="mt-8 rounded-[32px] border border-mint/25 bg-mint/5 p-8 text-sm leading-relaxed text-muted-foreground">
             <strong className="text-ice">Important:</strong> missing information is recorded as unknown or missing. It is
             not automatically replaced with an estimate. When a model or assumption is necessary, it is labelled as
             such and should not be presented as a verified result.
@@ -162,8 +171,8 @@ function ResearchMethodologyPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-ink">
-        <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+      <section id="evidence-labels" className="scroll-mt-28 border-y border-border bg-ink">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Evidence labels"
             title="A reader should be able to tell what kind of claim they are looking at."
@@ -171,7 +180,7 @@ function ResearchMethodologyPage() {
           />
           <div className="mt-10 space-y-4">
             {evidenceClasses.map((item) => (
-              <div key={item.label} className="grid gap-3 rounded-2xl border border-border bg-ink-deep p-6 md:grid-cols-[180px_1fr]">
+              <div key={item.label} className="grid gap-3 rounded-[32px] border border-border bg-ink-deep p-8 md:grid-cols-[180px_1fr]">
                 <div className="font-mono text-sm font-bold text-mint">{item.label}</div>
                 <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>
               </div>
@@ -180,8 +189,8 @@ function ResearchMethodologyPage() {
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+      <section id="source-hierarchy" className="scroll-mt-28">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Source hierarchy"
             title="Use the strongest available source, and preserve provenance."
@@ -189,7 +198,7 @@ function ResearchMethodologyPage() {
           />
           <div className="mt-10 space-y-4">
             {sourceHierarchy.map(([number, title, text]) => (
-              <div key={number} className="flex gap-5 rounded-2xl border border-border bg-ink p-6">
+              <div key={number} className="flex gap-5 rounded-[32px] border border-border bg-ink p-8">
                 <div className="font-mono text-lg font-black text-mint">{number}</div>
                 <div>
                   <h2 className="font-display text-xl font-black text-ice">{title}</h2>
@@ -208,7 +217,7 @@ function ResearchMethodologyPage() {
             ].map(([Icon, title, text]) => {
               const ItemIcon = Icon as typeof Database;
               return (
-                <div key={String(title)} className="rounded-2xl border border-border bg-ink p-6">
+                <div key={String(title)} className="rounded-[32px] border border-border bg-ink p-8">
                   <ItemIcon className="h-6 w-6 text-mint" />
                   <h2 className="mt-4 font-display text-xl font-black text-ice">{String(title)}</h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{String(text)}</p>
@@ -219,8 +228,8 @@ function ResearchMethodologyPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-ink">
-        <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+      <section id="benchmark-standard" className="scroll-mt-28 border-y border-border bg-ink">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Benchmark standard"
             title="A benchmark must disclose what it actually represents."
@@ -235,7 +244,7 @@ function ResearchMethodologyPage() {
               "Do not report a cohort median or percentile until the comparable dataset is large enough to support it.",
               "Label controlled reference bands when they are not proprietary market observations.",
             ].map((item) => (
-              <div key={item} className="flex gap-3 rounded-2xl border border-border bg-ink-deep p-5 text-sm leading-relaxed text-muted-foreground">
+              <div key={item} className="flex gap-3 rounded-[32px] border border-border bg-ink-deep p-5 text-sm leading-relaxed text-muted-foreground">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-mint" />
                 {item}
               </div>
@@ -249,8 +258,8 @@ function ResearchMethodologyPage() {
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+      <section id="case-study-standard" className="scroll-mt-28">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Case-study standard"
             title="A result needs a baseline, an intervention and enough time to measure it."
@@ -265,7 +274,7 @@ function ResearchMethodologyPage() {
               ["Attribution", "Claim only the part of an outcome that the evidence can reasonably support."],
               ["Permission and limitations", "Publish identifiable client evidence only with permission and include limitations alongside positive results."],
             ].map(([title, text]) => (
-              <div key={title} className="rounded-2xl border border-border bg-ink p-6">
+              <div key={title} className="rounded-[32px] border border-border bg-ink p-8">
                 <h2 className="font-display text-xl font-black text-ice">{title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </div>
@@ -278,8 +287,8 @@ function ResearchMethodologyPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-ink">
-        <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+      <section id="corrections" className="scroll-mt-28 border-y border-border bg-ink">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 py-16 md:py-24">
           <SectionHeading
             eyebrow="Corrections and updates"
             title="Research should be correctable."
@@ -293,7 +302,7 @@ function ResearchMethodologyPage() {
             ].map(([Icon, title, text]) => {
               const ItemIcon = Icon as typeof Workflow;
               return (
-                <div key={String(title)} className="rounded-2xl border border-border bg-ink-deep p-6">
+                <div key={String(title)} className="rounded-[32px] border border-border bg-ink-deep p-8">
                   <ItemIcon className="h-6 w-6 text-mint" />
                   <h2 className="mt-4 font-display text-xl font-black text-ice">{String(title)}</h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{String(text)}</p>
@@ -301,12 +310,13 @@ function ResearchMethodologyPage() {
               );
             })}
           </div>
-          <div className="mt-10 rounded-2xl border border-border bg-ink-deep p-6 text-sm leading-relaxed text-muted-foreground">
+          <div className="mt-10 rounded-[32px] border border-border bg-ink-deep p-8 text-sm leading-relaxed text-muted-foreground">
             INKSIGHTS does not guarantee search rankings, bookings or revenue. The purpose of the method is to improve
             decision quality and make claims auditable—not to turn uncertainty into certainty.
           </div>
         </div>
       </section>
+      <CtaSection />
     </PublicShell>
   );
 }
