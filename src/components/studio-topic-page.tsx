@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CtaSection, JsonLd, PageHero, PublicShell, SectionHeading, SourceList } from "@/components/public-site";
+import { GuideContentsRail, GuideKeyTakeaways, ResourceBreadcrumb } from "@/components/resource-templates";
 
 export type StudioTopicSource = {
   label: string;
@@ -116,157 +117,128 @@ export function StudioTopicPage({ topic }: { topic: StudioTopic }) {
       }
     : null;
 
+  const contents = [
+    ...topic.sections.map((section) => ({ id: section.id ?? sectionId(section.title), title: section.title })),
+    ...(topic.faqs?.length ? [{ id: "frequently-asked-questions", title: "Frequently asked questions" }] : []),
+    ...(topic.sources?.length ? [{ id: "sources-heading", title: "Sources and verification" }] : []),
+  ];
+  // Key takeaways are lifted verbatim from the guide's own section bullets.
+  const takeaways = topic.sections
+    .map((section) => section.bullets?.[0])
+    .filter((item): item is string => Boolean(item))
+    .slice(0, 4);
+
   return (
     <PublicShell>
       <JsonLd data={faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [articleJsonLd, breadcrumbJsonLd]} />
-      <PageHero eyebrow={topic.eyebrow} title={displayTitle} description={topic.intro}>
+      <ResourceBreadcrumb kind="guide" title={displayTitle} />
+      <PageHero compact eyebrow={topic.eyebrow} title={displayTitle} description={topic.intro}>
         <a
           href="/studio-growth-check"
-          className="inline-flex min-h-12 items-center rounded-full bg-mint px-6 py-3 font-bold text-ink-deep"
+          className="shine-button inline-flex min-h-12 items-center rounded-full bg-mint px-6 py-3 font-bold text-ink-deep transition hover:bg-mint-soft"
         >
-          Run the free Studio Growth Check →
+          Run the free Studio Growth Check
         </a>
         <a
           href="/tattoo-studio-visibility-scorecard"
-          className="inline-flex min-h-12 items-center rounded-full border border-border px-6 py-3 font-bold text-ice"
+          className="outline-button inline-flex min-h-12 items-center rounded-full border border-border px-6 py-3 font-bold text-ice transition hover:border-mint hover:text-mint"
         >
           Check studio visibility
         </a>
       </PageHero>
 
-      <nav aria-label="Breadcrumb" className="border-b border-border bg-ink-deep">
-        <ol className="mx-auto flex max-w-5xl items-center gap-2 px-6 py-4 text-sm text-muted-foreground">
-          <li><a href="/resources" className="font-semibold transition hover:text-mint">Resources</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="truncate text-ice">{displayTitle}</li>
-        </ol>
-      </nav>
-
-      <section className="border-b border-border bg-ink">
-        <div className="mx-auto max-w-5xl px-6 py-8">
-          <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-start">
-            <div>
-              <p className="text-sm font-semibold text-ice">Last updated {visibleUpdated}</p>
-              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Reviewed under the INKSIGHTS evidence standard. Guidance distinguishes observed evidence, calculations,
-                models, hypotheses and recommendations instead of presenting them as the same kind of claim.
-              </p>
-            </div>
-            <a href="/research-methodology" className="text-sm font-bold text-mint hover:text-mint-soft">
-              Research methodology and evidence standards →
-            </a>
-          </div>
-        </div>
-      </section>
-
       <section>
-        <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
-          <nav aria-label="On this page" className="mb-12 rounded-2xl border border-border bg-ink p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-mint">On this page</p>
-            <ul className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-6 md:py-20 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
+          <aside>
+            <GuideContentsRail items={contents} updatedLabel={visibleUpdated} />
+          </aside>
+
+          <div className="min-w-0">
+            <GuideKeyTakeaways items={takeaways} />
+
+            <div className="mt-14 space-y-16">
               {topic.sections.map((section) => {
                 const id = section.id ?? sectionId(section.title);
                 return (
-                  <li key={id}>
-                    <a href={`#${id}`} className="font-semibold text-ice hover:text-mint">
-                      {section.title}
-                    </a>
-                  </li>
+                  <article key={section.title} id={id} className="scroll-mt-28">
+                    <SectionHeading title={section.title} />
+                    <div className="guide-body mt-5 space-y-5 text-muted-foreground">
+                      <div>{section.body}</div>
+                      {section.bullets ? (
+                        <ul className="grid gap-3 md:grid-cols-2">
+                          {section.bullets.map((item) => (
+                            <li
+                              key={item}
+                              className="glow-card rounded-[24px] border border-border bg-ink p-5 text-[15px] leading-relaxed"
+                            >
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
+                  </article>
                 );
               })}
-              {topic.faqs?.length ? (
-                <li>
-                  <a href="#frequently-asked-questions" className="font-semibold text-ice hover:text-mint">
-                    Frequently asked questions
-                  </a>
-                </li>
-              ) : null}
-              {topic.sources?.length ? (
-                <li>
-                  <a href="#sources-heading" className="font-semibold text-ice hover:text-mint">
-                    Sources and verification
-                  </a>
-                </li>
-              ) : null}
-            </ul>
-          </nav>
+            </div>
 
-          <div className="space-y-14">
-            {topic.sections.map((section) => {
-              const id = section.id ?? sectionId(section.title);
-              return (
-                <article key={section.title} id={id} className="scroll-mt-28">
-                  <SectionHeading title={section.title} />
-                  <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground">
-                    <div>{section.body}</div>
-                    {section.bullets ? (
-                      <ul className="grid gap-3 md:grid-cols-2">
-                        {section.bullets.map((item) => (
-                          <li key={item} className="rounded-xl border border-border bg-ink p-4">
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                </article>
-              );
-            })}
+            {topic.faqs?.length ? (
+              <section id="frequently-asked-questions" className="mt-16 scroll-mt-28 border-t border-border pt-12">
+                <SectionHeading
+                  eyebrow="Practical answers"
+                  title="Frequently asked questions"
+                  description="Short answers to common owner questions related to this topic."
+                />
+                <div className="mt-8 space-y-4">
+                  {topic.faqs.map((faq) => (
+                    <details key={faq.question} className="glow-card rounded-[24px] border border-border bg-ink p-6">
+                      <summary className="flex min-h-11 cursor-pointer items-center font-display text-lg font-bold text-ice">
+                        {faq.question}
+                      </summary>
+                      <p className="guide-body mt-3 text-muted-foreground">{faq.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {topic.related?.length ? (
+              <section className="mt-16 border-t border-border pt-12">
+                <SectionHeading
+                  eyebrow="Related INKSIGHTS guides"
+                  title="Follow the constraint into the next part of the system."
+                  description="These guides connect this topic to the adjacent commercial conditions that influence studio performance."
+                />
+                <div className="mt-8 grid gap-4 md:grid-cols-2">
+                  {topic.related.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className="glow-card group rounded-[32px] border border-border bg-ink p-6 transition hover:border-mint md:p-7"
+                    >
+                      <h3 className="font-display text-lg font-bold text-ice">{link.label}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{link.description}</p>
+                      <span className="mt-4 inline-block text-sm font-bold text-mint">Read the guide →</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {topic.sources?.length ? <SourceList sources={topic.sources} /> : null}
           </div>
-
-          {topic.faqs?.length ? (
-            <section id="frequently-asked-questions" className="mt-16 scroll-mt-28 border-t border-border pt-12">
-              <SectionHeading
-                eyebrow="Practical answers"
-                title="Frequently asked questions"
-                description="Short answers to common owner questions related to this topic."
-              />
-              <div className="mt-8 space-y-4">
-                {topic.faqs.map((faq) => (
-                  <details key={faq.question} className="rounded-2xl border border-border bg-ink p-5">
-                    <summary className="cursor-pointer font-display text-lg font-black text-ice">{faq.question}</summary>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {topic.related?.length ? (
-            <section className="mt-16 border-t border-border pt-12">
-              <SectionHeading
-                eyebrow="Related INKSIGHTS guides"
-                title="Follow the constraint into the next part of the system."
-                description="These guides connect this topic to the adjacent commercial conditions that influence studio performance."
-              />
-              <div className="mt-8 grid gap-4 md:grid-cols-2">
-                {topic.related.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="rounded-2xl border border-border bg-ink p-5 transition hover:border-mint"
-                  >
-                    <h3 className="font-display text-lg font-black text-ice">{link.label}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{link.description}</p>
-                  </a>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {topic.sources?.length ? <SourceList sources={topic.sources} /> : null}
         </div>
       </section>
 
       <section className="border-t border-border bg-ink-deep">
-        <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-mint">Need a deeper diagnosis?</p>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              The paid Studio Intelligence Audit combines search visibility with competitor, booking, capacity, retention and revenue evidence.
+            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+              The paid Studio Intelligence Audit combines search visibility with competitor, booking, capacity, retention and revenue evidence. Founding places are confirmed by enquiry first.
             </p>
           </div>
-          <a href="/offers/studio-intelligence-audit" className="font-bold text-mint hover:text-mint-soft">
+          <a href="/offers/studio-intelligence-audit" className="inline-flex min-h-11 shrink-0 items-center font-bold text-mint hover:text-mint-soft">
             View the Tattoo Studio Intelligence Audit →
           </a>
         </div>

@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check, Clipboard, RotateCcw, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { JsonLd, PageHero, PublicShell } from "@/components/public-site";
+import { RelatedResources, ResourceBreadcrumb, ToolFactBar, ToolInterpretation, ToolNextSteps } from "@/components/resource-templates";
+
 
 const CANONICAL_URL = "https://getinksights.co.uk/tattoo-studio-visibility-scorecard";
 const STORAGE_KEY = "inksight-visibility-scorecard-v1";
@@ -195,10 +197,18 @@ function TattooStudioVisibilityScorecard() {
         operatingSystem: "Web",
         offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
       }} />
+      <ResourceBreadcrumb kind="tool" title="Tattoo Studio Visibility Scorecard" />
       <PageHero
+        compact
         eyebrow="Free studio diagnostic · Progress saves on this device"
         title={<>Tattoo Studio Visibility Scorecard</>}
         description={<>Check the 15 conditions that determine whether a nearby prospect can find the studio, trust the work, understand the booking process and take action. Tick only what is consistently true today.</>}
+      />
+      <ToolFactBar
+        does="Scores 15 visibility, trust and booking conditions and names your weakest area."
+        who="Studio owners who suspect nearby clients cannot find or book them easily."
+        time="About 3 minutes — tick only what is consistently true today."
+        evidence="Self-reported diagnostic — unverified responses, never independent market evidence."
       />
 
       <section className="bg-ink">
@@ -294,6 +304,27 @@ function TattooStudioVisibilityScorecard() {
           </div>
         </div>
       </section>
+
+      <ToolInterpretation
+        howToRead={[
+          "The score counts conditions you marked true; the weakest area matters more than the total.",
+          "Fix technical blockers first, then booking friction, then trust — in that order, as set out above.",
+          "Re-run it after changes: movement in the weakest area is the useful signal, not a single score.",
+        ]}
+        assumptions={[
+          "This is an unverified self-report. Draft selections stay in this browser; a submitted snapshot is stored for analysis, as stated beside the submit button.",
+          "Ticking a condition does not verify it — each check names the evidence that would prove it.",
+          "The scorecard does not measure rankings, search volume or revenue.",
+        ]}
+      />
+      <RelatedResources
+        items={[
+          { href: "/studio-visibility-report", label: "Tattoo Studio Visibility Report UK", description: "An evidence-led report from website and search observations, without invented rankings.", kind: "Tool" },
+          { href: "/tattoo-studio-seo", label: "Tattoo studio SEO", description: "Local-search visibility, proof and the conditions that help nearby clients discover the studio.", kind: "Guide" },
+          { href: "/tattoo-studio-booking", label: "Tattoo studio booking", description: "Turn discovered demand into qualified, deposit-protected diary time.", kind: "Guide" },
+        ]}
+      />
+      <ToolNextSteps />
     </PublicShell>
   );
 }

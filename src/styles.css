@@ -2226,3 +2226,16 @@ svg.lucide { stroke-width: var(--icon-stroke); }
 .brand-logo { max-width: 100%; }
 img, svg, video { max-width: 100%; }
 html, body { overflow-x: clip; }
+
+/* Phase 4 resource templates: legible guide reading type (17px / 1.8). */
+.guide-body {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.guide-body a {
+  color: var(--mint);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-body strong { color: var(--ice); }

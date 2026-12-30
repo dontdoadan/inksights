@@ -10,6 +10,7 @@ import {
   SecondaryButton,
   SectionHeading,
 } from "@/components/public-site";
+import { RelatedResources, ResourceBreadcrumb, ToolFactBar, ToolInterpretation, ToolNextSteps } from "@/components/resource-templates";
 
 const CANONICAL_URL = "https://getinksights.co.uk/pricing-benchmark";
 const DATASET_VERSION = "2026-09-05-initial";
@@ -180,10 +181,18 @@ function PricingBenchmark() {
         }}
       />
 
+      <ResourceBreadcrumb kind="tool" title="Tattoo Studio Pricing Benchmark" />
       <PageHero
+        compact
         eyebrow="Studio economics"
         title={<>Benchmark your pricing.<br /><span className="text-mint">Then test the demand signal.</span></>}
         description="A native INKSIGHTS pricing benchmark for UK tattoo studios. Compare your rates against reference bands, then interpret them alongside booking lead time instead of treating a market range as a recommended price."
+      />
+      <ToolFactBar
+        does="Compares your current rates with UK reference bands and reads them against booking lead time."
+        who="UK tattoo studio owners reviewing hourly, day and minimum rates."
+        time="About 2 minutes — your current prices and typical lead time."
+        evidence="UK reference bands — a controlled baseline, not proprietary market observations."
       />
 
       <section className="border-y border-border bg-ink-deep">
@@ -334,11 +343,32 @@ function PricingBenchmark() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <PrimaryButton href="/studio-growth-check">Run the free Revenue Audit</PrimaryButton>
-            <SecondaryButton href="/offers">Explore INKSIGHTS solutions</SecondaryButton>
+            <PrimaryButton href="/studio-growth-check">Run the free Studio Growth Check</PrimaryButton>
+            <SecondaryButton href="/offers">Explore INKSIGHTS services</SecondaryButton>
           </div>
         </div>
       </section>
+
+      <ToolInterpretation
+        howToRead={[
+          "Below or above the reference band is a position, not a verdict — read it with lead time, utilisation, conversion and margin.",
+          "A long lead time with below-band prices can signal pricing below what demand supports; validate against waitlist behaviour before changing rates.",
+          "A short lead time with above-band prices is a prompt to check perceived value, visibility and portfolio positioning — not an instruction to cut price.",
+        ]}
+        assumptions={[
+          "The first release uses explicit reference bands, not INKSIGHTS proprietary market observations.",
+          "Submitted prices and lead times are stored as unverified responses and may be used in de-identified, aggregated research, as stated beside the submit button.",
+          "A benchmark cannot see your diary, costs or client mix, so it is never a recommended price on its own.",
+        ]}
+      />
+      <RelatedResources
+        items={[
+          { href: "/research/greater-london-tattoo-pricing-2026", label: "Greater London pricing snapshot 2026", description: "Published rates, minimums, deposits and cancellation policies across 15 Greater London studio identities.", kind: "Original research" },
+          { href: "/tattoo-studio-revenue", label: "Tattoo studio revenue", description: "Break revenue into client volume, transaction value, frequency, capacity and leakage.", kind: "Guide" },
+          { href: "/growth-model", label: "Revenue Growth Model", description: "Model how client volume, average value and purchase frequency compound.", kind: "Tool" },
+        ]}
+      />
+      <ToolNextSteps />
     </PublicShell>
   );
 }

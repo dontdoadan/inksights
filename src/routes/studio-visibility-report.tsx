@@ -3,6 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Globe2, Printer, Search, ShieldCheck, Target } from "lucide-react";
 import { FormEvent, useEffect, useState, type ReactNode } from "react";
 import { PageHero, PublicShell } from "@/components/public-site";
+import { RelatedResources, ResourceBreadcrumb, ToolFactBar, ToolInterpretation, ToolNextSteps } from "@/components/resource-templates";
+
 import { supabase } from "@/integrations/supabase/client";
 
 const REPORT_FUNCTION = "https://ukaxsqwnkoqbbsufpzga.supabase.co/functions/v1/studio-visibility-report-v2";
@@ -138,7 +140,14 @@ function ReportRequest() {
     } catch (err) { setError(err instanceof Error ? err.message : "The report could not be generated."); setLoading(false); }
   }
   return <PublicShell>
-    <PageHero eyebrow="Free · evidence-led studio visibility report" title={<>See what your studio can verify today.</>} description={<>Submit your studio details and receive a report built from source observations. We do not invent search volume, rankings or revenue figures.</>} />
+    <ResourceBreadcrumb kind="tool" title="Tattoo Studio Visibility Report UK" />
+    <PageHero compact eyebrow="Free · evidence-led studio visibility report" title={<>See what your studio can verify today.</>} description={<>Submit your studio details and receive a report built from source observations. We do not invent search volume, rankings or revenue figures.</>} />
+    <ToolFactBar
+      does="Builds a visibility report from observed search coverage, competitors and website evidence."
+      who="UK studios with 3+ artists that want evidence before spending on visibility."
+      time="About 2 minutes to request — studio details, website and main services."
+      evidence="Evidence-led — unmeasured demand, rankings and revenue stay explicitly unmeasured."
+    />
     <div className="bg-ink">
       <section className="mx-auto grid max-w-6xl gap-8 px-6 py-14 lg:grid-cols-[1fr_360px]">
         <form onSubmit={submit} className="rounded-3xl border border-border bg-ink-deep p-7 md:p-9">
@@ -161,6 +170,26 @@ function ReportRequest() {
         </div></aside>
       </section>
     </div>
+    <ToolInterpretation
+      howToRead={[
+        "Positions in the report are positions in the named observation provider, not Google rankings.",
+        "A blank position means the studio domain was not observed in the retained result set — it does not mean the studio is absent from Google.",
+        "Priority actions are tied to observed evidence; work them in order rather than treating the report as a score.",
+      ]}
+      assumptions={[
+        "Absolute monthly search demand is not measured, so no revenue opportunity is calculated.",
+        "Competitor overlap describes only the sampled query set for your studio and area.",
+        "Your details are used to generate the report and contact you about the result, as stated beside the consent box.",
+      ]}
+    />
+    <RelatedResources
+      items={[
+        { href: "/tattoo-studio-visibility-scorecard", label: "Visibility Scorecard", description: "Check the 15 conditions that decide whether nearby prospects can find and book you.", kind: "Tool" },
+        { href: "/tattoo-studio-seo", label: "Tattoo studio SEO", description: "The local-search system behind the evidence this report observes.", kind: "Guide" },
+        { href: "/research-methodology", label: "Research methodology", description: "Evidence labels, provenance rules and benchmark standards behind every claim.", kind: "Guide" },
+      ]}
+    />
+    <ToolNextSteps />
   </PublicShell>;
 }
 
