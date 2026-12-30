@@ -36,7 +36,7 @@ export function CookieConsent() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[90] p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
+    <div className="fixed inset-x-0 bottom-0 z-[90] p-4 sm:p-6" role="region" aria-labelledby="cookie-title">
       <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-ink p-5 shadow-2xl shadow-black/50 sm:p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-2xl">
@@ -45,7 +45,7 @@ export function CookieConsent() {
               Essential storage keeps the website working. Optional analytics, Zoho SalesIQ visitor tracking and live chat, and marketing technologies help us understand website performance and respond to enquiries. They stay off unless you choose them.
             </p>
           </div>
-          <a href="/cookies" className="shrink-0 text-sm font-semibold text-mint hover:text-mint-soft">Cookie details</a>
+          <a href="/cookies" className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-mint hover:text-mint-soft">Cookie details</a>
         </div>
 
         {customising ? (
@@ -57,18 +57,18 @@ export function CookieConsent() {
         ) : null}
 
         <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-          <button type="button" onClick={() => commit(true, true)} className="rounded-full bg-mint px-5 py-3 text-sm font-bold text-ink-deep hover:bg-mint-soft">
+          <button type="button" onClick={() => commit(true, true)} className="min-h-11 rounded-full bg-mint px-5 py-3 text-sm font-bold text-ink-deep hover:bg-mint-soft">
             Accept optional cookies
           </button>
-          <button type="button" onClick={() => commit(false, false)} className="rounded-full border border-border px-5 py-3 text-sm font-bold text-ice hover:border-mint hover:text-mint">
+          <button type="button" onClick={() => commit(false, false)} className="min-h-11 rounded-full border border-border px-5 py-3 text-sm font-bold text-ice hover:border-mint hover:text-mint">
             Reject optional cookies
           </button>
           {customising ? (
-            <button type="button" onClick={() => commit(analytics, marketing)} className="rounded-full border border-mint px-5 py-3 text-sm font-bold text-mint hover:bg-mint/10">
+            <button type="button" onClick={() => commit(analytics, marketing)} className="min-h-11 rounded-full border border-mint px-5 py-3 text-sm font-bold text-mint hover:bg-mint/10">
               Save preferences
             </button>
           ) : (
-            <button type="button" onClick={() => setCustomising(true)} className="rounded-full px-5 py-3 text-sm font-semibold text-muted-foreground hover:text-mint">
+            <button type="button" onClick={() => setCustomising(true)} className="min-h-11 rounded-full px-5 py-3 text-sm font-semibold text-muted-foreground hover:text-mint">
               Manage preferences
             </button>
           )}

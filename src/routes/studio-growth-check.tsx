@@ -151,6 +151,7 @@ function RevenueAuditPage() {
   }
 
   function goToStep(next: number) {
+    trackWebsiteEvent("diagnostic_step", { diagnostic: "revenue_audit_v1", step: next + 1, total_steps: STEPS.length });
     setStep(next);
     window.setTimeout(() => headingRefs.current[next]?.focus(), 60);
   }
@@ -223,6 +224,7 @@ function RevenueAuditPage() {
       }
       if (!response.ok || !data.ok) throw new Error(data.error || "The audit could not be generated.");
       setResult(data as Result);
+      trackWebsiteEvent("diagnostic_result_viewed", { diagnostic: "revenue_audit_v1" });
       trackWebsiteEvent("diagnostic_completed", {
         diagnostic: "revenue_audit_v1",
         primary_opportunity: String(data?.estimate?.primary_opportunity || "unknown"),
@@ -749,6 +751,7 @@ function RevenueAuditPage() {
                 </p>
                 <div className="mt-5 flex flex-col gap-3">
                   <a
+                    data-analytics-skip=""
                     onClick={() =>
                       trackWebsiteEvent("cta_clicked", { cta: "growth_check_to_paid_audit", offer: "studio_intelligence_audit" })
                     }
