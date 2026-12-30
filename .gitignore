@@ -18,6 +18,11 @@ dist-ssr
 
 # Generated public assets
 public/sitemap.xml
+public/brand/og-logo.png
+public/favicon-16.png
+public/favicon-32.png
+public/icon-192.png
+public/icon-512.png
 
 # Environment / secrets
 .env

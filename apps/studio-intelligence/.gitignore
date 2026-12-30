@@ -4,3 +4,10 @@ node_modules
 !.env.example
 .vercel
 *.tsbuildinfo
+# Generated brand PNGs (scripts/generate-brand-pngs.mjs)
+public/brand/og-logo.png
+public/favicon-16.png
+public/favicon-32.png
+public/icon-192.png
+public/icon-512.png
+public/apple-touch-icon.png
