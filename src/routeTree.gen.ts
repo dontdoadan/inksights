@@ -18,6 +18,7 @@ import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as GrowthModelRouteImport } from './routes/growth-model'
+import { Route as IndustryRouteImport } from './routes/industry'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as PressRouteImport } from './routes/press'
@@ -102,6 +103,11 @@ const CookiesRoute = CookiesRouteImport.update({
 const GrowthModelRoute = GrowthModelRouteImport.update({
   id: '/growth-model',
   path: '/growth-model',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustryRoute = IndustryRouteImport.update({
+  id: '/industry',
+  path: '/industry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -331,6 +337,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/growth-model': typeof GrowthModelRoute
+  '/industry': typeof IndustryRoute
   '/mcp': typeof McpRoute
   '/offers': typeof OffersRouteWithChildren
   '/press': typeof PressRoute
@@ -382,6 +389,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/growth-model': typeof GrowthModelRoute
+  '/industry': typeof IndustryRoute
   '/mcp': typeof McpRoute
   '/press': typeof PressRoute
   '/pricing-benchmark': typeof PricingBenchmarkRoute
@@ -434,6 +442,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/growth-model': typeof GrowthModelRoute
+  '/industry': typeof IndustryRoute
   '/mcp': typeof McpRoute
   '/offers': typeof OffersRouteWithChildren
   '/press': typeof PressRoute
@@ -487,6 +496,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/growth-model'
+    | '/industry'
     | '/mcp'
     | '/offers'
     | '/press'
@@ -538,6 +548,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/growth-model'
+    | '/industry'
     | '/mcp'
     | '/press'
     | '/pricing-benchmark'
@@ -589,6 +600,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/growth-model'
+    | '/industry'
     | '/mcp'
     | '/offers'
     | '/press'
@@ -642,6 +654,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   GrowthModelRoute: typeof GrowthModelRoute
+  IndustryRoute: typeof IndustryRoute
   McpRoute: typeof McpRoute
   OffersRoute: typeof OffersRouteWithChildren
   PressRoute: typeof PressRoute
@@ -741,6 +754,13 @@ declare module '@tanstack/react-router' {
       path: '/growth-model'
       fullPath: '/growth-model'
       preLoaderRoute: typeof GrowthModelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industry': {
+      id: '/industry'
+      path: '/industry'
+      fullPath: '/industry'
+      preLoaderRoute: typeof IndustryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -1092,6 +1112,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   GrowthModelRoute: GrowthModelRoute,
+  IndustryRoute: IndustryRoute,
   McpRoute: McpRoute,
   OffersRoute: OffersRouteWithChildren,
   PressRoute: PressRoute,

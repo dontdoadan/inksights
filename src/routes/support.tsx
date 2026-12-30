@@ -147,10 +147,10 @@ function SupportPage() {
             </Card>
           </div>
           <Reveal><div className="glow-card mt-6 flex flex-col gap-4 rounded-[32px] border border-border bg-ink p-8 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground"><strong className="text-ice">Not a client yet?</strong> New studio enquiries start with the free Growth Check. Suppliers, software providers, educators and events should use the partnership topic so studio support stays clear.</p>
+            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground"><strong className="text-ice">Not a client yet?</strong> New studio enquiries start with the free Growth Check. Suppliers, software providers, educators and events should start on the industry partners page so studio support stays clear.</p>
             <div className="flex flex-wrap gap-3">
               <a href="/studio-growth-check" className="inline-flex min-h-12 items-center rounded-full bg-mint px-6 font-bold text-ink-deep transition hover:bg-mint-soft">Run the free Growth Check</a>
-              <a href="/contact?topic=partnership" className="inline-flex min-h-12 items-center rounded-full border border-border px-6 font-bold text-ice transition hover:border-mint hover:text-mint">Partnership enquiry</a>
+              <a href="/industry" className="inline-flex min-h-12 items-center rounded-full border border-border px-6 font-bold text-ice transition hover:border-mint hover:text-mint">Industry partners</a>
             </div>
           </div></Reveal>
         </div>
