@@ -28,8 +28,8 @@ type GoogleWindow = Window & {
 
 export const CONSENT_STORAGE_KEY = "inksight-consent-v1";
 const META_PIXEL_ID = "1358457972311385";
-// Confirmed INKSIGHTS Website GA4 stream (ID 15850925016); keep a single tag destination.
-export const GOOGLE_ANALYTICS_MEASUREMENT_ID = "G-V7SQ9SPYMH";
+// INKSIGHTS GA4 measurement ID; loaded through the existing consent-aware Google tag implementation.
+export const GOOGLE_ANALYTICS_MEASUREMENT_ID = "G-03QJZLEPW0";
 export const GOOGLE_TAG_ID = GOOGLE_ANALYTICS_MEASUREMENT_ID;
 
 export function readConsent(): InksightConsent | null {
